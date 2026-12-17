@@ -1,0 +1,1 @@
+{"name": "Validar ideas aportadas", "on": {"pull_request": {"paths": ["ideas_aportadas.js"]}, "push": {"branches": ["main"], "paths": ["ideas_aportadas.js"]}}, "jobs": {"validar": {"runs-on": "ubuntu-latest", "steps": [{"uses": "actions/checkout@v4"}, {"uses": "actions/setup-node@v4", "with": {"node-version": 20}}, {"run": "node validar_ideas.js"}]}}}
