@@ -153,10 +153,12 @@ function feats(i){
   new Set(i.titulo.toLowerCase().replace(/[^a-záéíóúñü0-9 ]/g,' ').split(' ').filter(w=>w.length>4&&!STOP.has(w))).forEach(w=>f.push(['w:'+w,.35]));
   return f;
 }
+const PREF={Codex:'T',Gemini:'G',Claude:'C',Topete:'P',Daniel:'D'},CONT=new Proxy({},{get:(o,k)=>o[k]||0,set:(o,k,v)=>(o[k]=v,true)});
+IDEAS.forEach(i=>{i.autor='Claude';i.n=i.serie==='V'?'C'+String(100+parseInt(i.id.slice(1),10)).padStart(3,'0'):'C'+i.id});
 (window.APORTES||[]).forEach((a,n)=>{if(!a||!a.titulo)return;const c=[];
   [['Enseñanza final',a.ensenanza],['Premisa',a.premisa],['Quién lo detona / momento emocional',a.momento],['Gancho',a.gancho],['Permisos/riesgo',a.permisos],['Aportada por',a.autor]].forEach(([k,v])=>{if(v)c.push([k,String(v)])});
-  IDEAS.push({id:'IA'+String(n+1).padStart(3,'0'),serie:'IA',autor:a.autor||'IA',titulo:String(a.titulo),tipo:a.tipo||'Sin clasificar',palancas:a.palancas||[],p28:null,p16:null,estado:'Aporte IA (sin calificar)',dificultad:a.dificultad||'',costo:a.costo||'',costo_max:null,miniatura:a.miniatura||'',campos:c,top:false})});
-IDEAS.forEach(i=>i.f=feats(i));
+  IDEAS.push({id:(PREF[a.autor]||'X')+String(++CONT[a.autor||'?']).padStart(3,'0'),serie:'IA',autor:a.autor||'IA',n:null,titulo:String(a.titulo),tipo:a.tipo||'Sin clasificar',palancas:a.palancas||[],p28:null,p16:null,estado:'Aporte IA (sin calificar)',dificultad:a.dificultad||'',costo:a.costo||'',costo_max:null,miniatura:a.miniatura||'',campos:c,top:false})});
+IDEAS.forEach(i=>{if(!i.n)i.n=i.id;i.f=feats(i)});
 let M={L:0,D:0,cl:{},cd:{}};
 function entrenar(){
   M={L:0,D:0,cl:{},cd:{}};
@@ -197,7 +199,7 @@ function filtros(){
   const pill=(v,t)=>`<button class="chip2 pill ${vista===v?'on':''}" onclick="vista='${v}';render()">${t}</button>`;
   const pills=sec==='ideas'?`<div class="tabs" role="group" aria-label="Qué ideas ver">${pill('todas','Todas')}${pill('reco','⭐ Recomendadas')}${pill('sin','Sin calificar')}</div>`:'';
   return pills+`<div class="filtros"><label class="chip2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input aria-label="Buscar en títulos y textos" placeholder="Buscar en títulos y textos…" value="${esc(F.q)}" oninput="F.q=this.value;lista()"></label>
-  <label class="chip2"><select aria-label="Serie" onchange="F.serie=this.value;lista()"><option value="">Todas</option><option value="IA" ${F.serie==='IA'?'selected':''}>Aportes de Codex/Gemini</option><option value="A" ${F.serie==='A'?'selected':''}>Serie A (100 base)</option><option value="V" ${F.serie==='V'?'selected':''}>Serie V (100 virales)</option></select></label>
+  <label class="chip2"><select aria-label="Serie" onchange="F.serie=this.value;lista()"><option value="">Todas</option><option value="IA" ${F.serie==='IA'?'selected':''}>Solo aportes de Codex/Gemini</option><option value="@Claude" ${F.serie==='@Claude'?'selected':''}>Autor: Claude (C)</option><option value="@Codex" ${F.serie==='@Codex'?'selected':''}>Autor: Codex (T)</option><option value="@Gemini" ${F.serie==='@Gemini'?'selected':''}>Autor: Gemini (G)</option><option value="A" ${F.serie==='A'?'selected':''}>Serie A (100 base)</option><option value="V" ${F.serie==='V'?'selected':''}>Serie V (100 virales)</option></select></label>
   <label class="chip2"><select aria-label="Enseñanza" onchange="F.tipo=this.value;lista()"><option value="">Toda enseñanza</option>${o(tipos,F.tipo)}</select></label>
   <label class="chip2"><select aria-label="Palanca" onchange="F.pal=this.value;lista()"><option value="">Toda palanca</option>${o(pals,F.pal)}</select></label>
   <label class="chip2"><select aria-label="Estado" onchange="F.estado=this.value;lista()"><option value="">Todo estado</option>${o(ests,F.estado)}</select></label>
@@ -207,13 +209,13 @@ function pasa(i){
   const r=(R[i.id]||{}).v||'';
   if(vista==='bueno'&&r!=='bueno')return false; if(vista==='malo'&&r!=='malo')return false; if(vista==='quiza'&&r!=='quiza')return false;
   if((vista==='sin'||vista==='reco')&&r)return false;
-  if(F.serie&&i.serie!==F.serie)return false; if(F.tipo&&i.tipo!==F.tipo)return false; if(F.pal&&!i.palancas.includes(F.pal))return false; if(F.estado&&i.estado!==F.estado)return false;
-  if(F.q){const t=(i.id+' '+i.titulo+' '+i.miniatura+' '+i.campos.map(c=>c[1]).join(' ')).toLowerCase();if(!F.q.toLowerCase().split(' ').every(w=>t.includes(w)))return false}
+  if(F.serie&&F.serie[0]==='@'){if(i.autor!==F.serie.slice(1))return false}else if(F.serie&&i.serie!==F.serie)return false; if(F.tipo&&i.tipo!==F.tipo)return false; if(F.pal&&!i.palancas.includes(F.pal))return false; if(F.estado&&i.estado!==F.estado)return false;
+  if(F.q){const t=(i.n+' '+i.id+' '+i.autor+' '+i.titulo+' '+i.miniatura+' '+i.campos.map(c=>c[1]).join(' ')).toLowerCase();if(!F.q.toLowerCase().split(' ').every(w=>t.includes(w)))return false}
   return true;
 }
 function card(i){
   const r=(R[i.id]||{}).v||'',p=Math.round(prob(i)*100),e=ensenanza(i);
-  return `<div class="cardi ${r}" role="button" tabindex="0" onclick="abrir('${i.id}')" onkeydown="if(event.key==='Enter'&&event.target===this)abrir('${i.id}')"><div class="id">#${i.id}${i.top?' · <span class="chip top">Top 15</span>':''}</div>
+  return `<div class="cardi ${r}" role="button" tabindex="0" onclick="abrir('${i.id}')" onkeydown="if(event.key==='Enter'&&event.target===this)abrir('${i.id}')"><div class="id">#${i.n} · <span class="chip">${esc(i.autor)}</span>${i.top?' · <span class="chip top">Top 15</span>':''}</div>
   <div class="tit">${esc(i.titulo)}</div>${i.miniatura?`<div class="mini">“${esc(i.miniatura)}”</div>`:''}
   <div class="ens">${esc(e).slice(0,170)}${e.length>170?'…':''}</div>
   <div class="chips"><span class="chip">${esc(i.tipo)}</span>${i.palancas.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<span class="chip">${esc(i.costo||'')}</span><span class="chip ${i.estado==='Viral-ready'?'vr':''}">${esc(i.estado)} · ${i.p28??'?'}/28${i.p16!=null?' · '+i.p16+'/16':''}</span></div>
@@ -239,7 +241,7 @@ function abrir(id,keep){
   const e=ensenanza(i),tr=resumenIdea(i);
   const usados=['Enseñanza final','Premisa','Miniatura'];if(!campo(i,'Premisa'))usados.push(campo(i,'Mecánica/HUD')?'Mecánica/HUD':'Mecánica');
   const resto=i.campos.filter(([k,v])=>!usados.some(u=>k.startsWith(u))&&v);
-  $('#box').innerHTML=`<button class="x" onclick="cerrar()" aria-label="Cerrar ficha">✕</button><div class="id">#${i.id} · ${i.serie==='IA'?'Aporte de '+esc(i.autor):'Serie '+(i.serie==='A'?'A (base)':'V (virales)')} ${i.top?'· ⭐ Top 15':''}</div>
+  $('#box').innerHTML=`<button class="x" onclick="cerrar()" aria-label="Cerrar ficha">✕</button><div class="id">#${i.n} · Idea de ${esc(i.autor)} · ${i.serie==='IA'?'Aporte de '+esc(i.autor):'Serie '+(i.serie==='A'?'A (base)':'V (virales)')} ${i.top?'· ⭐ Top 15':''}</div>
   <h2>${esc(i.titulo)}</h2>${i.miniatura?`<div class="mini">Miniatura: “${esc(i.miniatura)}”</div>`:''}
   <div class="bigq"><b>💛 Qué enseña / qué transmite</b> <span class="mut">(${esc(i.tipo)})</span><div class="q">“${esc(e)}”</div></div>
   <div class="kpis"><div class="kpi"><small>Cuánto costaría (MXN)</small><b>${esc(i.costo||'—')}</b></div><div class="kpi"><small>Dificultad</small><b>${esc(i.dificultad||'—')}</b></div>
@@ -300,7 +302,7 @@ function inicioHTML(){
   // top recomendadas
   let cand=IDEAS.filter(i=>!(R[i.id]||{}).v);if(!cand.length)cand=IDEAS.slice();
   const t3=cand.map(i=>[i,prob(i)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  const top=t3.map(([i,p])=>`<button onclick="abrir('${i.id}')" aria-label="Abrir ficha de ${esc(i.titulo)}"><span class="n">#${i.id}</span><span class="t">${esc(i.titulo)}</span><span class="p">${Math.round(p*100)}%</span></button>`).join('');
+  const top=t3.map(([i,p])=>`<button onclick="abrir('${i.id}')" aria-label="Abrir ficha de ${esc(i.titulo)}"><span class="n">#${i.n}</span><span class="t">${esc(i.titulo)}</span><span class="p">${Math.round(p*100)}%</span></button>`).join('');
   return `<div class="hero"><h1>¿Qué idea grabamos hoy? <span aria-hidden="true">💡</span></h1><p>Califica y el sitio aprende lo que te gusta</p></div>
   <div class="tb"><label class="chip2 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hq" aria-label="Buscar ideas" placeholder="Buscar ideas…" onkeydown="if(event.key==='Enter')buscarHome(this.value)"></label>
   <button class="chip2" onclick="exportar()" aria-label="Exportar mis calificaciones">⬇ Exportar</button><label class="chip2" tabindex="0" onkeydown="if(event.key==='Enter')this.querySelector('input').click()" aria-label="Importar calificaciones">⬆ Importar<input type="file" accept=".json" hidden onchange="importar(this.files[0])"></label></div>
