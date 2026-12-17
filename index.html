@@ -170,8 +170,8 @@ IDEAS.forEach(i=>{if(!i.n)i.n=i.id;if(!i.resumen)i.resumen=(window.RESUMENES||{}
 let M={L:0,D:0,cl:{},cd:{}};
 function entrenar(){
   M={L:0,D:0,cl:{},cd:{}};
-  IDEAS.forEach(i=>{const r=R[i.id]&&R[i.id].v;if(r!=='bueno'&&r!=='malo')return;
-    const k=r==='bueno'?'cl':'cd';M[r==='bueno'?'L':'D']++;i.f.forEach(([n])=>M[k][n]=(M[k][n]||0)+1)});
+  IDEAS.forEach(i=>{const r=R[i.id]&&R[i.id].v;if(r!=='bueno'&&r!=='malo'&&r!=='quiza')return;
+    const w=r==='quiza'?.4:1,k=r==='malo'?'cd':'cl';M[k==='cl'?'L':'D']+=w;i.f.forEach(([n])=>M[k][n]=(M[k][n]||0)+w)});  // «quizá» cuenta como un 👍 débil (0.4)
 }
 function contrib(n){const l=M.cl[n]||0,d=M.cd[n]||0;if(!l&&!d)return 0;return Math.log((l+1)/(M.L+2))-Math.log((d+1)/(M.D+2))}
 function prob(i){
@@ -272,12 +272,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').style.d
 function aprendizaje(){
   const n=M.L+M.D;
   const acciones=`<div class="panel"><button class="btn" onclick="exportar()">⬇ Exportar mis calificaciones (JSON)</button> <label class="btn" tabindex="0" onkeydown="if(event.key==='Enter')this.querySelector('input').click()">⬆ Importar<input type="file" accept=".json" hidden onchange="importar(this.files[0])"></label> <button class="btn" onclick="if(confirm('¿Borrar TODAS tus calificaciones?')){R={};guardar();entrenar();render()}">🗑 Borrar todo</button>
-  <p class="mut">Tus calificaciones se guardan solo en este navegador. Exporta de vez en cuando para respaldarlas o pasárselas a Daniel.</p></div>`;
-  if(n<3)return '<div class="panel">Califica al menos 3 ideas (👍 o 👎) y aquí aparece qué patrones te gustan y cuáles no.</div>'+acciones;
+  <p class="mut">Tus calificaciones se guardan solo en este navegador. 👍 cuenta completo, 👎 cuenta en contra y 🤔 «tal vez» cuenta como un 👍 más débil. Exporta de vez en cuando: ese archivo sirve para respaldarlas y para que el cerebro aprenda lo que te gusta y las ideas nuevas salgan mejor.</p></div>`;
+  if(n<3)return '<div class="panel">Califica al menos 3 ideas (👍, 👎 o 🤔) y aquí aparece qué patrones te gustan y cuáles no.</div>'+acciones;
   const todos=new Set([...Object.keys(M.cl),...Object.keys(M.cd)]);
   const lista=[...todos].map(f=>[f,contrib(f),(M.cl[f]||0),(M.cd[f]||0)]).filter(x=>x[2]+x[3]>=2||Math.abs(x[1])>.6);
   const pos=lista.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,12),neg=lista.filter(x=>x[1]<0).sort((a,b)=>a[1]-b[1]).slice(0,12);
-  const li=a=>a.map(x=>`<tr><td>${esc(nombre(x[0]))}</td><td>${x[2]} 👍 / ${x[3]} 👎</td></tr>`).join('')||'<tr><td class="mut">Aún no hay suficiente.</td></tr>';
+  const li=a=>a.map(x=>`<tr><td>${esc(nombre(x[0]))}</td><td>${(+x[2].toFixed(1))} a favor / ${(+x[3].toFixed(1))} en contra</td></tr>`).join('')||'<tr><td class="mut">Aún no hay suficiente.</td></tr>';
   return `<div class="panel"><b>${M.L}</b> buenas · <b>${M.D}</b> malas. El modelo cuenta qué rasgos (tipo de enseñanza, palanca, costo, palabras del título) aparecen más en lo que te gusta y en lo que no, y con eso ordena las ideas sin calificar (“⭐ Recomendadas”). Es un conteo simple y explicable, no un oráculo: con pocas calificaciones puede equivocarse.</div>
   <div class="panel"><h3 class="pos">Lo que te gusta</h3><table>${li(pos)}</table></div><div class="panel"><h3 class="neg">Lo que no te gusta</h3><table>${li(neg)}</table></div>`+acciones;
 }
