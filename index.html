@@ -184,7 +184,7 @@ fav:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-
 apr:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
 stats:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
 docs:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13"/>'};
-const SECS=[['inicio','Inicio','Inicio'],['ideas','Ideas','Ideas (las 200)'],['fav','Favoritas','Mis favoritas'],['apr','Aprendizaje','Lo que aprendió el sitio'],['stats','Vistas','Vistas de JDaniel'],['docs','Guías','Guías']];
+const SECS=[['inicio','Inicio','Inicio'],['ideas','Ideas','Ideas (todas)'],['fav','Favoritas','Mis favoritas'],['apr','Aprendizaje','Lo que aprendió el sitio'],['stats','Vistas','Vistas de JDaniel'],['docs','Guías','Guías']];
 const calCount=()=>IDEAS.filter(i=>(R[i.id]||{}).v).length;
 const cnt=v=>IDEAS.filter(i=>(R[i.id]||{}).v===v).length;
 function go(s){sec=s;vista=s==='fav'?(['bueno','malo','quiza'].includes(vista)?vista:'bueno'):'todas';window.scrollTo(0,0);render()}
@@ -320,7 +320,7 @@ function inicioHTML(){
    <section class="card c-how"><h3>Cómo usar</h3><div class="steps"><div class="step"><em>1</em><span>Mira las ideas</span></div><div class="step"><em>2</em><span>Marca 👍 o 👎</span></div><div class="step"><em>3</em><span>El sitio ordena lo que te gustaría</span></div><button class="cta" onclick="go('ideas')">Ver las ideas →</button></div></section>
   </div>${FOOT}`;
 }
-const TIT={ideas:['Ideas','Las 200 ideas, con filtros y orden. Toca una para ver la ficha.'],fav:['Mis favoritas','Lo que marcaste como bueno, malo o quizá.'],apr:['Aprendizaje','Lo que el sitio aprendió de tus calificaciones.'],stats:['Vistas de JDaniel','Qué ha tenido más alcance en el canal.'],docs:['Guías','Material de apoyo para producir las ideas.']};
+const TIT={ideas:['Ideas','Todas las ideas, con filtros y orden. Toca una para ver la ficha.'],fav:['Mis favoritas','Lo que marcaste como bueno, malo o quizá.'],apr:['Aprendizaje','Lo que el sitio aprendió de tus calificaciones.'],stats:['Vistas de JDaniel','Qué ha tenido más alcance en el canal.'],docs:['Guías','Material de apoyo para producir las ideas.']};
 function render(){
   nav();entrenar();const m=$('#main');
   if(sec==='inicio'){m.innerHTML=inicioHTML();return}
