@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ideas estilo JDaniel · Pana Topete</title>
+<style>
+:root{--u:min(100vw/1341,100vh/958);--tx:#1b1f1a;--mut:#6b726a;--g1:#57ad74;--g2:#72bb89;--gd:#2f7a4b;--ol:#d2dc4f;--glass:rgba(255,255,255,.62);--bd:rgba(20,40,20,.08);--mal:#b4423a;--q:#3a6ea5;
+--fs-s:max(11px,calc(13*var(--u)));--fs-m:max(12px,calc(15*var(--u)));--fs-t:max(14px,calc(21*var(--u)))}
+@media(max-width:699px){:root{--u:1px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--tx);font-family:Roboto,'Helvetica Neue',system-ui,-apple-system,sans-serif;font-weight:400;font-size:15px;line-height:1.5;min-height:100vh;
+background:linear-gradient(160deg,#fbfcf9 0%,#eef5ec 52%,#f7f3e4 100%) fixed;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;opacity:.7}
+.b1{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:radial-gradient(circle,#c9ecd3,transparent 70%)}
+.b2{width:40vmax;height:40vmax;right:-10vmax;top:10vmax;background:radial-gradient(circle,#eef2b4,transparent 70%)}
+.b3{width:44vmax;height:44vmax;left:25vw;bottom:-22vmax;background:radial-gradient(circle,#d3ecdd,transparent 70%)}
+:focus-visible{outline:3px solid #2f7a4b;outline-offset:2px;border-radius:8px}
+button{font-family:inherit;color:inherit}
+.stage{position:relative;z-index:1;margin:0 auto;width:100%}
+body.home .stage{width:calc(1341*var(--u));height:calc(958*var(--u))}
+/* chrome */
+.logo{position:absolute;left:calc(22*var(--u));top:calc(22*var(--u));display:flex;align-items:center;gap:calc(12*var(--u));z-index:6;background:none;border:0;cursor:pointer;padding:0;text-align:left}
+.logo i{width:calc(48*var(--u));height:calc(48*var(--u));min-width:34px;min-height:34px;border-radius:50%;background:linear-gradient(135deg,#8fd6a4,#6cbe86 50%,#57ad74);display:grid;place-items:center;box-shadow:0 4px 14px rgba(87,173,116,.35)}
+.logo i svg{width:55%;height:55%}
+.logo b{display:block;font-weight:500;font-size:var(--fs-t);line-height:1.1}.logo small{display:block;font-size:var(--fs-s);color:var(--mut);font-weight:300}
+.who{position:absolute;right:calc(22*var(--u));top:calc(22*var(--u));display:flex;align-items:center;gap:calc(10*var(--u));z-index:6}
+.plus{width:calc(44*var(--u));height:calc(44*var(--u));min-width:36px;min-height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--glass);backdrop-filter:blur(calc(30*var(--u)));cursor:pointer;display:grid;place-items:center}
+.plus svg{width:50%;height:50%}
+.av{width:calc(48*var(--u));height:calc(48*var(--u));min-width:36px;min-height:36px;border-radius:50%;background:linear-gradient(135deg,#d2dc4f,#5f9c6c);color:#14301c;font-weight:600;display:grid;place-items:center;font-size:var(--fs-m)}
+.who .nm b{display:block;font-weight:500;font-size:var(--fs-m);line-height:1.2}.who .nm small{color:var(--mut);font-size:var(--fs-s)}
+.rail{position:fixed;z-index:8;top:calc(92*var(--u));left:calc(22*var(--u));display:flex;flex-direction:column;gap:calc(10*var(--u));align-items:center;width:calc(66*var(--u));min-width:58px}
+body.home .rail{left:max(0px,calc((100vw - 1341*var(--u))/2 + 22*var(--u)))}
+.rail button{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;width:100%;position:relative}
+.rail .ic{width:calc(50*var(--u));height:calc(50*var(--u));min-width:40px;min-height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(calc(30*var(--u)));color:var(--tx);transition:transform .15s,background .15s}
+.rail .ic svg{width:46%;height:46%}
+.rail button:hover .ic{transform:scale(1.07)}
+.rail button.on .ic{background:#1b1f1a;color:#fff;border-color:#1b1f1a}
+.rail span.lb{font-size:max(10.5px,calc(11.5*var(--u)));color:var(--mut);font-weight:400;line-height:1.1}.rail button.on span.lb{color:var(--tx);font-weight:600}
+.rail small.cnt{position:absolute;top:-2px;right:6px;background:var(--g1);color:#fff;border-radius:10px;font-size:10px;padding:0 5px;line-height:15px;font-weight:600}
+/* glass */
+.glass,.card,.panel{background:var(--glass);border:max(1px,calc(1*var(--u))) solid var(--bd);backdrop-filter:blur(calc(30*var(--u)));-webkit-backdrop-filter:blur(calc(30*var(--u)));box-shadow:0 calc(8*var(--u)) calc(30*var(--u)) rgba(40,70,40,.08)}
+.chip2{height:max(34px,calc(38*var(--u)));border-radius:calc(19*var(--u));min-height:34px;border:max(1px,calc(1*var(--u))) solid var(--bd);background:var(--glass);backdrop-filter:blur(calc(30*var(--u)));display:inline-flex;align-items:center;gap:8px;padding:0 calc(16*var(--u));padding:0 max(12px,calc(16*var(--u)));font-size:var(--fs-m);cursor:pointer;color:var(--tx);box-shadow:0 4px 14px rgba(40,70,40,.06);white-space:nowrap}
+.chip2 input,.chip2 select{border:0;background:transparent;font:inherit;color:inherit;outline:none;min-width:0}
+.chip2:focus-within{outline:3px solid #2f7a4b;outline-offset:2px}
+.chip2 input::placeholder{color:#6b726a}
+.chip2 svg{width:16px;height:16px;flex:none}
+.chip2.pill.on{background:#1b1f1a;color:#fff;border-color:#1b1f1a}
+/* home */
+.hero{position:absolute;left:0;right:0;top:calc(84*var(--u));text-align:center}
+.hero h1{margin:0;font-weight:400;font-size:calc(26*var(--u));line-height:calc(34*var(--u))}
+.hero p{margin:calc(6*var(--u)) 0 0;font-weight:300;font-size:calc(38*var(--u));line-height:calc(46*var(--u));color:var(--mut)}
+.tb{position:absolute;left:0;right:0;top:calc(186*var(--u));display:flex;justify-content:center;gap:calc(10*var(--u));z-index:3}
+.tb .chip2.s{width:calc(340*var(--u));min-width:230px}.tb .chip2.s input{width:100%}
+.cards{position:absolute;left:calc(110*var(--u));top:calc(240*var(--u));width:calc(1209*var(--u));height:calc(654*var(--u));display:grid;gap:calc(8*var(--u));grid-template-columns:repeat(4,1fr);grid-template-rows:calc(226*var(--u)) calc(226*var(--u)) calc(186*var(--u));
+grid-template-areas:"ideas bm vistas prog" "ens top top prog" "how how how how"}
+.card{border-radius:calc(24*var(--u));padding:calc(18*var(--u)) calc(20*var(--u));overflow:hidden;display:flex;flex-direction:column;cursor:default;position:relative}
+.card h3{margin:0 0 calc(6*var(--u));font-weight:500;font-size:var(--fs-t);line-height:1.2}
+.card .big{font-size:calc(56*var(--u));font-weight:400;line-height:1.05;letter-spacing:-.02em}.card .big small{font-size:calc(20*var(--u));font-weight:300;color:var(--mut);letter-spacing:0}
+.card .sub{color:var(--mut);font-size:var(--fs-m);margin:2px 0 8px}
+.trk{height:calc(10*var(--u));min-height:7px;border-radius:9px;background:rgba(20,40,20,.08);overflow:hidden;margin-top:auto}
+.trk i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#72bb89,#77c18c)}
+.trk.mal i{background:linear-gradient(90deg,#e1a39d,#d4837b)}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-m);margin-bottom:3px}.row b{font-weight:500;font-size:calc(26*var(--u));font-size:max(17px,calc(26*var(--u)))}
+.seg{display:grid;grid-template-columns:repeat(10,1fr);gap:calc(4*var(--u));margin-top:auto}.seg i{height:calc(14*var(--u));min-height:9px;border-radius:5px;background:rgba(20,40,20,.09)}.seg i.f{background:linear-gradient(90deg,#72bb89,#77c18c)}
+.c-ideas{grid-area:ideas}.c-bm{grid-area:bm}.c-vistas{grid-area:vistas}.c-prog{grid-area:prog;align-items:center;text-align:center}.c-ens{grid-area:ens}.c-top{grid-area:top}.c-how{grid-area:how}
+.c-prog h3{align-self:flex-start}
+.donut{width:calc(190*var(--u));height:calc(190*var(--u));min-width:130px;min-height:130px;border-radius:50%;display:grid;place-items:center;margin:calc(12*var(--u)) auto;
+background:conic-gradient(from 0deg,#d2dc4f,#5f9c6c var(--p),rgba(20,40,20,.09) var(--p));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - max(14px,calc(18*var(--u)))),#000 calc(100% - max(14px,calc(18*var(--u)))));mask:radial-gradient(farthest-side,transparent calc(100% - max(14px,calc(18*var(--u)))),#000 calc(100% - max(14px,calc(18*var(--u)))))}
+.dwrap{position:relative;width:fit-content;margin:0 auto}.dwrap .ctr{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(44*var(--u));font-size:max(26px,calc(44*var(--u)));font-weight:400}
+.dwrap .ctr small{display:block;font-size:var(--fs-s);color:var(--mut);text-align:center;font-weight:300}
+.leg{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-m);width:100%;margin-top:auto}.leg div{display:flex;justify-content:space-between;align-items:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.top3{display:flex;flex-direction:column;gap:calc(6*var(--u));margin-top:2px}
+.top3 button{display:flex;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.6);border:1px solid var(--bd);border-radius:calc(14*var(--u));padding:calc(8*var(--u)) calc(12*var(--u));cursor:pointer;font-size:var(--fs-m);min-height:34px}
+.top3 button:hover{background:#fff}
+.top3 .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top3 .n{color:var(--mut);font-size:var(--fs-s)}.top3 .p{font-weight:600;color:var(--gd)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:calc(12*var(--u));align-items:stretch;flex:1}
+.step{display:flex;gap:calc(14*var(--u));align-items:center;background:rgba(255,255,255,.55);border:1px solid var(--bd);border-radius:calc(18*var(--u));padding:calc(12*var(--u)) calc(16*var(--u));font-size:max(13px,calc(17*var(--u)))}
+.step em{font-style:normal;flex:none;width:calc(40*var(--u));height:calc(40*var(--u));min-width:30px;min-height:30px;border-radius:50%;background:linear-gradient(135deg,#8fd6a4,#57ad74);color:#fff;font-weight:600;display:grid;place-items:center}
+.cta{align-self:center;background:#1b1f1a;color:#fff;border:0;border-radius:calc(19*var(--u));min-height:38px;padding:0 calc(22*var(--u));font-size:var(--fs-m);cursor:pointer;font-weight:500}
+.foot{color:var(--mut);font-size:var(--fs-s);text-align:center;font-weight:300}
+#main>.foot{position:absolute;left:calc(110*var(--u));width:calc(1209*var(--u));top:calc(910*var(--u))}
+/* list pages */
+.page{position:relative;z-index:2;padding:calc(96*var(--u)) calc(22*var(--u)) 40px calc(110*var(--u));max-width:1500px;margin:0 auto}
+.page h1{margin:0;font-weight:400;font-size:max(22px,calc(26*var(--u)))}.page .lead{margin:2px 0 14px;color:var(--mut);font-weight:300;font-size:max(15px,calc(22*var(--u)))}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.filtros .chip2 input{min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.cardi{background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(20px);border-radius:20px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 22px rgba(40,70,40,.07)}
+.cardi:hover{border-color:var(--g1);background:rgba(255,255,255,.85)}.cardi.bueno{border-color:var(--g1);box-shadow:0 0 0 2px rgba(87,173,116,.25)}.cardi.malo{opacity:.72;border-color:#d4837b}.cardi.quiza{border-color:#8fb1d6}
+.id{color:var(--mut);font-size:12px}.tit{font-weight:500;font-size:16.5px;line-height:1.3}.mini{color:#7a6b00;font-weight:600;font-size:13px;letter-spacing:.2px}
+.ens{color:#3b423a;font-size:13.5px;font-style:italic}
+.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{background:rgba(255,255,255,.7);border:1px solid var(--bd);border-radius:20px;padding:1px 9px;font-size:12px;color:var(--mut)}
+.chip.top{background:#f4f6c8;color:#5d6200;border-color:#d2dc4f}.chip.vr{color:var(--gd);border-color:#9fd2b0;background:#e7f5ec}
+.acc{display:flex;gap:6px;margin-top:auto;align-items:center;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.8);color:var(--tx);border:1px solid var(--bd);border-radius:19px;padding:5px 13px;cursor:pointer;font-size:14px;min-height:34px;display:inline-flex;align-items:center}
+.btn:hover{background:#fff}.btn.ok.on{background:var(--g1);color:#fff;border-color:var(--g1)}.btn.mal.on{background:var(--mal);color:#fff;border-color:var(--mal)}.btn.q.on{background:var(--q);color:#fff;border-color:var(--q)}
+.pct{margin-left:auto;font-size:12px;color:var(--mut)}
+#modal{position:fixed;inset:0;background:rgba(27,31,26,.35);backdrop-filter:blur(4px);display:none;z-index:30;overflow:auto;padding:20px}
+#modal .box{background:rgba(255,255,255,.95);max-width:860px;margin:auto;border:1px solid var(--bd);border-radius:24px;padding:24px;position:relative;box-shadow:0 20px 60px rgba(30,50,30,.25)}
+#modal h2{margin:4px 0 6px;font-size:22px;line-height:1.25;font-weight:500;padding-right:36px}
+.x{position:absolute;right:14px;top:12px;font-size:20px;background:none;border:none;color:var(--mut);cursor:pointer;width:40px;height:40px;border-radius:50%}
+.bigq{background:#e9f5ed;border:1px solid #b9dcc6;border-radius:16px;padding:12px 14px;margin:12px 0}.bigq b{color:var(--gd)}.bigq .q{font-size:17px;font-style:italic;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.kpi{background:rgba(20,40,20,.045);border-radius:14px;padding:8px 12px}.kpi small{color:var(--mut);display:block}.kpi b{font-size:16px;font-weight:500}
+.fila{border-top:1px solid var(--bd);padding:8px 0}.fila small{display:block;color:var(--gd);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.5px}
+textarea{width:100%;background:#fff;color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:8px;min-height:60px;font:inherit;margin-top:8px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;font-size:14px}th{color:var(--mut);font-weight:500}
+.bar{background:linear-gradient(90deg,#72bb89,#77c18c);height:8px;border-radius:4px}.panel{border-radius:22px;padding:16px 18px;margin-bottom:12px}
+.panel a{color:var(--q)}
+.doc{padding:6px 4px;max-width:900px;overflow-x:auto}.doc h1,.doc h2,.doc h3{color:var(--gd);font-weight:500}.doc pre,.doc code{background:rgba(20,40,20,.06);padding:2px 5px;border-radius:6px;white-space:pre-wrap}.doc table{font-size:13px}
+.pos{color:var(--gd)}.neg{color:var(--mal)}.mut{color:var(--mut)}.vacio{color:var(--mut);padding:30px;text-align:center}
+.page .foot{margin-top:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+/* mobile */
+@media(max-width:699px){
+body{padding-bottom:96px}
+body.home .stage{width:100%;height:auto}
+.logo{position:relative;left:auto;top:auto;margin:14px 0 0 14px}.who{position:absolute;right:14px;top:14px}.who .nm{display:none}
+.rail{top:auto;bottom:10px;left:10px;right:10px;width:auto;flex-direction:row;justify-content:space-between;gap:2px;padding:8px 6px;background:rgba(255,255,255,.82);backdrop-filter:blur(24px);border:1px solid var(--bd);border-radius:28px;box-shadow:0 8px 30px rgba(40,70,40,.2)}
+body.home .rail{left:10px}
+.rail .ic{width:42px;height:42px;min-width:0;min-height:0}.rail span.lb{font-size:10px}.rail small.cnt{right:2px}
+.hero,.tb,.cards,body.home #main>.foot{position:static;width:auto;left:auto;right:auto;height:auto}
+.hero{padding:34px 14px 0}.hero h1{font-size:24px;line-height:1.25}.hero p{font-size:19px;line-height:1.3}
+.tb{flex-wrap:wrap;padding:14px 14px 0}.tb .chip2.s{width:100%}
+.cards{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"how" "ideas" "bm" "vistas" "prog" "ens" "top";padding:14px;gap:10px}
+.card{min-height:150px}.card .big{font-size:48px}
+.steps{grid-template-columns:1fr}.cta{padding:8px 22px}
+body.home #main>.foot{padding:6px 14px 20px}
+.page{padding:14px;max-width:none}
+.grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="stage" id="stage">
+  <button class="logo" onclick="go('inicio')" aria-label="Ir al Inicio"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/><path d="M10 19h4M10.5 21.5h3"/></svg></i><span><b>Ideas</b><small>estilo JDaniel</small></span></button>
+  <div class="who"><button class="plus" onclick="go('ideas')" aria-label="Ver todas las ideas" title="Ver todas las ideas"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1f1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="av" aria-hidden="true">PT</div><div class="nm"><b>Hecho por Topete</b><small>Pana Topete</small></div></div>
+  <nav class="rail" id="nav" aria-label="Secciones"></nav>
+  <main id="main"></main>
+</div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Ficha de la idea" onclick="if(event.target.id==='modal')cerrar()"><div class="box" id="box"></div></div>
+<script src="datos_ideas.js"></script><script src="stats.js"></script><script src="ideas_aportadas.js"></script>
+<script>
+const KEY='ideas_jdaniel_v1';
+let R=JSON.parse(localStorage.getItem(KEY)||'{}'); // id -> {v:'bueno'|'malo'|'quiza', nota}
+let sec='inicio', vista='todas', F={q:'',tipo:'',pal:'',estado:'',serie:'',orden:'modelo'};
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const guardar=()=>localStorage.setItem(KEY,JSON.stringify(R));
+const STOP=new Set('hasta para sobre desde entre luego todos todas cada solo pero como cuando donde este esta estos fueron unos unas porque sin con los las del una por que mas más'.split(' '));
+function feats(i){
+  const f=[['tipo:'+i.tipo,1],['estado:'+i.estado,.5],['dif:'+i.dificultad,.6]];
+  i.palancas.forEach(p=>f.push(['pal:'+p,1]));
+  f.push(['costo:'+(i.costo_max==null?'?':i.costo_max<=3000?'bajo':i.costo_max<=8000?'medio':'alto'),.7]);
+  f.push(['nivel:'+((i.p28||0)>=24?'alto':(i.p28||0)>=20?'medio':'bajo'),.5]);
+  new Set(i.titulo.toLowerCase().replace(/[^a-záéíóúñü0-9 ]/g,' ').split(' ').filter(w=>w.length>4&&!STOP.has(w))).forEach(w=>f.push(['w:'+w,.35]));
+  return f;
+}
+(window.APORTES||[]).forEach((a,n)=>{if(!a||!a.titulo)return;const c=[];
+  [['Enseñanza final',a.ensenanza],['Premisa',a.premisa],['Quién lo detona / momento emocional',a.momento],['Gancho',a.gancho],['Permisos/riesgo',a.permisos],['Aportada por',a.autor]].forEach(([k,v])=>{if(v)c.push([k,String(v)])});
+  IDEAS.push({id:'IA'+String(n+1).padStart(3,'0'),serie:'IA',autor:a.autor||'IA',titulo:String(a.titulo),tipo:a.tipo||'Sin clasificar',palancas:a.palancas||[],p28:null,p16:null,estado:'Aporte IA (sin calificar)',dificultad:a.dificultad||'',costo:a.costo||'',costo_max:null,miniatura:a.miniatura||'',campos:c,top:false})});
+IDEAS.forEach(i=>i.f=feats(i));
+let M={L:0,D:0,cl:{},cd:{}};
+function entrenar(){
+  M={L:0,D:0,cl:{},cd:{}};
+  IDEAS.forEach(i=>{const r=R[i.id]&&R[i.id].v;if(r!=='bueno'&&r!=='malo')return;
+    const k=r==='bueno'?'cl':'cd';M[r==='bueno'?'L':'D']++;i.f.forEach(([n])=>M[k][n]=(M[k][n]||0)+1)});
+}
+function contrib(n){const l=M.cl[n]||0,d=M.cd[n]||0;if(!l&&!d)return 0;return Math.log((l+1)/(M.L+2))-Math.log((d+1)/(M.D+2))}
+function prob(i){
+  const n=M.L+M.D;let s=.12*((i.p28||22)-22)+(i.p16!=null?.04*(i.p16-10):0);
+  if(n>=3){s+=.5*Math.log((M.L+1)/(M.D+1));i.f.forEach(([nm,w])=>s+=w*contrib(nm))}
+  return 1/(1+Math.exp(-s));
+}
+function porque(i){return i.f.map(([n,w])=>[n,w*contrib(n)]).filter(x=>Math.abs(x[1])>.05).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,4)}
+const nombre=n=>n.replace(/^tipo:/,'Enseñanza: ').replace(/^pal:/,'Palanca: ').replace(/^estado:/,'Estado: ').replace(/^dif:/,'Dificultad: ').replace(/^costo:/,'Costo ').replace(/^nivel:/,'Puntaje ').replace(/^w:/,'Palabra: ');
+function campo(i,pref){const c=i.campos.find(([k])=>k.startsWith(pref));return c?c[1]:''}
+function ensenanza(i){return campo(i,'Enseñanza final').replace(/^"|"$/g,'')}
+function resumenIdea(i){return campo(i,'Premisa')||campo(i,'Mecánica/HUD')||campo(i,'Mecánica')}
+// ---------- UI ----------
+const ICO={
+inicio:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ideas:'<path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/><path d="M10 19h4M10.5 21.5h3"/>',
+fav:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>',
+apr:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
+stats:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+docs:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13"/>'};
+const SECS=[['inicio','Inicio','Inicio'],['ideas','Ideas','Ideas (las 200)'],['fav','Favoritas','Mis favoritas'],['apr','Aprendizaje','Lo que aprendió el sitio'],['stats','Vistas','Vistas de JDaniel'],['docs','Guías','Guías']];
+const calCount=()=>IDEAS.filter(i=>(R[i.id]||{}).v).length;
+const cnt=v=>IDEAS.filter(i=>(R[i.id]||{}).v===v).length;
+function go(s){sec=s;vista=s==='fav'?(['bueno','malo','quiza'].includes(vista)?vista:'bueno'):'todas';window.scrollTo(0,0);render()}
+function nav(){
+  $('#nav').innerHTML=SECS.map(([k,t,full])=>`<button class="${sec===k?'on':''}" onclick="go('${k}')" aria-label="${full}" title="${full}" ${sec===k?'aria-current="page"':''}><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg></span><span class="lb">${t}</span></button>`).join('');
+  document.body.classList.toggle('home',sec==='inicio');
+}
+const uniq=a=>[...new Set(a)].sort();
+function filtros(){
+  const tipos=uniq(IDEAS.map(i=>i.tipo)),pals=uniq(IDEAS.flatMap(i=>i.palancas)),ests=uniq(IDEAS.map(i=>i.estado));
+  const o=(a,v)=>a.map(x=>`<option ${v===x?'selected':''}>${esc(x)}</option>`).join('');
+  const pill=(v,t)=>`<button class="chip2 pill ${vista===v?'on':''}" onclick="vista='${v}';render()">${t}</button>`;
+  const pills=sec==='ideas'?`<div class="tabs" role="group" aria-label="Qué ideas ver">${pill('todas','Todas')}${pill('reco','⭐ Recomendadas')}${pill('sin','Sin calificar')}</div>`:'';
+  return pills+`<div class="filtros"><label class="chip2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input aria-label="Buscar en títulos y textos" placeholder="Buscar en títulos y textos…" value="${esc(F.q)}" oninput="F.q=this.value;lista()"></label>
+  <label class="chip2"><select aria-label="Serie" onchange="F.serie=this.value;lista()"><option value="">Todas</option><option value="IA" ${F.serie==='IA'?'selected':''}>Aportes de Codex/Gemini</option><option value="A" ${F.serie==='A'?'selected':''}>Serie A (100 base)</option><option value="V" ${F.serie==='V'?'selected':''}>Serie V (100 virales)</option></select></label>
+  <label class="chip2"><select aria-label="Enseñanza" onchange="F.tipo=this.value;lista()"><option value="">Toda enseñanza</option>${o(tipos,F.tipo)}</select></label>
+  <label class="chip2"><select aria-label="Palanca" onchange="F.pal=this.value;lista()"><option value="">Toda palanca</option>${o(pals,F.pal)}</select></label>
+  <label class="chip2"><select aria-label="Estado" onchange="F.estado=this.value;lista()"><option value="">Todo estado</option>${o(ests,F.estado)}</select></label>
+  <label class="chip2"><select aria-label="Orden" onchange="F.orden=this.value;lista()"><option value="modelo" ${F.orden==='modelo'?'selected':''}>Orden: lo que te gustaría</option><option value="p28" ${F.orden==='p28'?'selected':''}>Orden: puntaje /28</option><option value="p16" ${F.orden==='p16'?'selected':''}>Orden: viralidad /16</option><option value="costo" ${F.orden==='costo'?'selected':''}>Orden: más barata</option><option value="id" ${F.orden==='id'?'selected':''}>Orden: número</option></select></label></div><div id="lista"></div>`;
+}
+function pasa(i){
+  const r=(R[i.id]||{}).v||'';
+  if(vista==='bueno'&&r!=='bueno')return false; if(vista==='malo'&&r!=='malo')return false; if(vista==='quiza'&&r!=='quiza')return false;
+  if((vista==='sin'||vista==='reco')&&r)return false;
+  if(F.serie&&i.serie!==F.serie)return false; if(F.tipo&&i.tipo!==F.tipo)return false; if(F.pal&&!i.palancas.includes(F.pal))return false; if(F.estado&&i.estado!==F.estado)return false;
+  if(F.q){const t=(i.id+' '+i.titulo+' '+i.miniatura+' '+i.campos.map(c=>c[1]).join(' ')).toLowerCase();if(!F.q.toLowerCase().split(' ').every(w=>t.includes(w)))return false}
+  return true;
+}
+function card(i){
+  const r=(R[i.id]||{}).v||'',p=Math.round(prob(i)*100),e=ensenanza(i);
+  return `<div class="cardi ${r}" role="button" tabindex="0" onclick="abrir('${i.id}')" onkeydown="if(event.key==='Enter'&&event.target===this)abrir('${i.id}')"><div class="id">#${i.id}${i.top?' · <span class="chip top">Top 15</span>':''}</div>
+  <div class="tit">${esc(i.titulo)}</div>${i.miniatura?`<div class="mini">“${esc(i.miniatura)}”</div>`:''}
+  <div class="ens">${esc(e).slice(0,170)}${e.length>170?'…':''}</div>
+  <div class="chips"><span class="chip">${esc(i.tipo)}</span>${i.palancas.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<span class="chip">${esc(i.costo||'')}</span><span class="chip ${i.estado==='Viral-ready'?'vr':''}">${esc(i.estado)} · ${i.p28??'?'}/28${i.p16!=null?' · '+i.p16+'/16':''}</span></div>
+  <div class="acc" onclick="event.stopPropagation()">${btns(i.id)}<span class="pct" title="Probabilidad estimada de que te guste">${p}% te gusta</span></div></div>`;
+}
+const btns=id=>{const r=(R[id]||{}).v;return `<button class="btn ok ${r==='bueno'?'on':''}" aria-label="Marcar como buena" aria-pressed="${r==='bueno'}" onclick="calif('${id}','bueno')">👍 Buena</button><button class="btn mal ${r==='malo'?'on':''}" aria-label="Marcar como mala" aria-pressed="${r==='malo'}" onclick="calif('${id}','malo')">👎 Mala</button><button class="btn q ${r==='quiza'?'on':''}" aria-label="Marcar como quizá" aria-pressed="${r==='quiza'}" onclick="calif('${id}','quiza')">🤔</button>`};
+function tabsFav(){
+  const t=(v,n)=>`<button class="chip2 pill ${vista===v?'on':''}" onclick="vista='${v}';render()">${n} (${cnt(v)})</button>`;
+  const el=$('#favtabs');if(el)el.innerHTML=t('bueno','👍 Buenas')+t('malo','👎 Malas')+t('quiza','🤔 Quizá');
+}
+function calif(id,v){R[id]=R[id]||{};R[id].v=R[id].v===v?'':v;guardar();entrenar();nav();
+  if(sec==='inicio'||sec==='apr')render();else{tabsFav();lista()}
+  if($('#modal').style.display==='block')abrir(id,1)}
+function lista(){
+  let a=IDEAS.filter(pasa),o=F.orden;if(vista==='reco')o='modelo';
+  const cmp={modelo:(x,y)=>prob(y)-prob(x),p28:(x,y)=>(y.p28||0)-(x.p28||0),p16:(x,y)=>(y.p16??-1)-(x.p16??-1),costo:(x,y)=>(x.costo_max??1e9)-(y.costo_max??1e9),id:(x,y)=>x.id.localeCompare(y.id)}[o];
+  a.sort(cmp);if(vista==='reco')a=a.slice(0,30);
+  const el=$('#lista');if(!el)return;
+  el.innerHTML=a.length?`<div class="mut" style="margin-bottom:8px">${a.length} ideas${vista==='reco'?' (las 30 con más probabilidad de gustarte)':''}${M.L+M.D<3?' · el orden aprende cuando califiques al menos 3 ideas':''}</div><div class="grid">${a.map(card).join('')}</div>`:'<div class="vacio">Nada aquí todavía. Califica ideas con 👍 o 👎 y aparecerán aquí.</div>';
+}
+function abrir(id,keep){
+  const i=IDEAS.find(x=>x.id===id),r=R[id]||{},p=Math.round(prob(i)*100),w=porque(i);
+  const e=ensenanza(i),tr=resumenIdea(i);
+  const usados=['Enseñanza final','Premisa','Miniatura'];if(!campo(i,'Premisa'))usados.push(campo(i,'Mecánica/HUD')?'Mecánica/HUD':'Mecánica');
+  const resto=i.campos.filter(([k,v])=>!usados.some(u=>k.startsWith(u))&&v);
+  $('#box').innerHTML=`<button class="x" onclick="cerrar()" aria-label="Cerrar ficha">✕</button><div class="id">#${i.id} · ${i.serie==='IA'?'Aporte de '+esc(i.autor):'Serie '+(i.serie==='A'?'A (base)':'V (virales)')} ${i.top?'· ⭐ Top 15':''}</div>
+  <h2>${esc(i.titulo)}</h2>${i.miniatura?`<div class="mini">Miniatura: “${esc(i.miniatura)}”</div>`:''}
+  <div class="bigq"><b>💛 Qué enseña / qué transmite</b> <span class="mut">(${esc(i.tipo)})</span><div class="q">“${esc(e)}”</div></div>
+  <div class="kpis"><div class="kpi"><small>Cuánto costaría (MXN)</small><b>${esc(i.costo||'—')}</b></div><div class="kpi"><small>Dificultad</small><b>${esc(i.dificultad||'—')}</b></div>
+  <div class="kpi"><small>Puntaje enseñanza + producción</small><b>${i.p28??'—'}/28</b></div>${i.p16!=null?`<div class="kpi"><small>Viralidad (hipótesis)</small><b>${i.p16}/16</b></div>`:''}<div class="kpi"><small>Estado</small><b>${esc(i.estado)}</b></div><div class="kpi"><small>Te gustaría (modelo)</small><b>${p}%</b></div></div>
+  ${tr?`<div class="fila"><small>De qué trata</small>${esc(tr)}</div>`:''}
+  ${resto.map(([k,v])=>`<div class="fila"><small>${esc(k)}</small>${esc(v)}</div>`).join('')}
+  ${i.palancas.length?`<div class="fila"><small>Palancas de viralidad</small>${esc(i.palancas.join(' + '))}</div>`:''}
+  ${w.length&&M.L+M.D>=3?`<div class="fila"><small>Por qué el modelo cree eso</small>${w.map(([n,v])=>`<span class="${v>0?'pos':'neg'}">${v>0?'＋':'－'} ${esc(nombre(n))}</span>`).join(' · ')}</div>`:''}
+  <div class="fila"><small>Tu calificación y notas</small><div class="acc">${btns(i.id)}</div><textarea aria-label="Notas" placeholder="Notas tuyas (para Daniel, cambios, permisos…)" oninput="R['${i.id}']=R['${i.id}']||{};R['${i.id}'].nota=this.value;guardar()">${esc(r.nota||'')}</textarea></div>`;
+  $('#modal').style.display='block';if(!keep){$('#modal').scrollTop=0;const x=$('#box .x');x&&x.focus()}
+}
+function cerrar(){$('#modal').style.display='none';if(sec==='inicio'||sec==='apr')render();else{tabsFav();lista()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').style.display==='block')cerrar()});
+function aprendizaje(){
+  const n=M.L+M.D;
+  const acciones=`<div class="panel"><button class="btn" onclick="exportar()">⬇ Exportar mis calificaciones (JSON)</button> <label class="btn" tabindex="0" onkeydown="if(event.key==='Enter')this.querySelector('input').click()">⬆ Importar<input type="file" accept=".json" hidden onchange="importar(this.files[0])"></label> <button class="btn" onclick="if(confirm('¿Borrar TODAS tus calificaciones?')){R={};guardar();entrenar();render()}">🗑 Borrar todo</button>
+  <p class="mut">Tus calificaciones se guardan solo en este navegador. Exporta de vez en cuando para respaldarlas o pasárselas a Daniel.</p></div>`;
+  if(n<3)return '<div class="panel">Califica al menos 3 ideas (👍 o 👎) y aquí aparece qué patrones te gustan y cuáles no.</div>'+acciones;
+  const todos=new Set([...Object.keys(M.cl),...Object.keys(M.cd)]);
+  const lista=[...todos].map(f=>[f,contrib(f),(M.cl[f]||0),(M.cd[f]||0)]).filter(x=>x[2]+x[3]>=2||Math.abs(x[1])>.6);
+  const pos=lista.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,12),neg=lista.filter(x=>x[1]<0).sort((a,b)=>a[1]-b[1]).slice(0,12);
+  const li=a=>a.map(x=>`<tr><td>${esc(nombre(x[0]))}</td><td>${x[2]} 👍 / ${x[3]} 👎</td></tr>`).join('')||'<tr><td class="mut">Aún no hay suficiente.</td></tr>';
+  return `<div class="panel"><b>${M.L}</b> buenas · <b>${M.D}</b> malas. El modelo cuenta qué rasgos (tipo de enseñanza, palanca, costo, palabras del título) aparecen más en lo que te gusta y en lo que no, y con eso ordena las ideas sin calificar (“⭐ Recomendadas”). Es un conteo simple y explicable, no un oráculo: con pocas calificaciones puede equivocarse.</div>
+  <div class="panel"><h3 class="pos">Lo que te gusta</h3><table>${li(pos)}</table></div><div class="panel"><h3 class="neg">Lo que no te gusta</h3><table>${li(neg)}</table></div>`+acciones;
+}
+function exportar(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(R,null,1)],{type:'application/json'}));a.download='mis_calificaciones_ideas.json';a.click()}
+function importar(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{R=Object.assign(R,JSON.parse(r.result));guardar();entrenar();render()}catch(e){alert('Archivo inválido')}};r.readAsText(f)}
+function statsHTML(){
+  if(!window.STATS)return '<div class="panel">Aún no hay estadísticas. Corre <code>python3 actualizar_stats.py</code> en esta carpeta.</div>';
+  const v=STATS.videos,max=Math.max(...v.map(x=>x.vistas)),fmt=n=>n==null?'—':n.toLocaleString('es-MX');
+  const med=[...v].map(x=>x.vistas).sort((a,b)=>a-b)[Math.floor(v.length/2)];
+  const con=v.filter(x=>x.vistas_ayer_o_antes!=null);
+  const tit=v.map(x=>x.titulo),num=t=>/\d/.test(t),alta=v.filter(x=>x.vistas>=med),baja=v.filter(x=>x.vistas<med);
+  const pc=(a,f)=>a.length?Math.round(100*a.filter(f).length/a.length)+'%':'—';
+  return `<div class="panel"><b>Últimos ${v.length} videos de JDaniel</b> · actualizado ${esc(STATS.actualizado.replace('T',' '))}<br><span class="mut">Vistas públicas de YouTube (redondeadas por YouTube). Sin YouTube Studio no se sabe retención ni CTR; esto solo muestra qué ha tenido más alcance. Se actualiza corriendo <code>actualizar_stats.py</code> (una vez al día si lo programas).</span></div>
+  <div class="panel" style="overflow-x:auto"><table><tr><th>Video</th><th>Vistas</th><th></th><th>Cambio desde ${con[0]?esc(con[0].desde):'la última vez'}</th></tr>${v.map(x=>`<tr><td><a target="_blank" rel="noopener" href="${esc(x.url)}">${esc(x.titulo)}</a></td><td>${fmt(x.vistas)}</td><td style="width:22%;min-width:60px"><div class="bar" style="width:${Math.round(100*x.vistas/max)}%"></div></td><td>${x.vistas_ayer_o_antes!=null?'+'+fmt(x.vistas-x.vistas_ayer_o_antes):'<span class="mut">primer registro</span>'}</td></tr>`).join('')}</table></div>
+  <div class="panel" style="overflow-x:auto"><b>Qué tienen en común los títulos con más vistas (mitad alta vs. mitad baja, n=${v.length}, solo orientativo)</b><table><tr><th>Rasgo</th><th>Mitad alta</th><th>Mitad baja</th></tr>
+  <tr><td>Tiene cifra en el título</td><td>${pc(alta,x=>num(x.titulo))}</td><td>${pc(baja,x=>num(x.titulo))}</td></tr>
+  <tr><td>Empieza en primera persona (“Llevé…”, “Compré…”)</td><td>${pc(alta,x=>/^(me\s+)?[a-záéíóúñ]+[éí](\s|$)/i.test(x.titulo))}</td><td>${pc(baja,x=>/^(me\s+)?[a-záéíóúñ]+[éí](\s|$)/i.test(x.titulo))}</td></tr>
+  <tr><td>Es parte final/continuación (“FINAL”, “PARTE”)</td><td>${pc(alta,x=>/final|parte/i.test(x.titulo))}</td><td>${pc(baja,x=>/final|parte/i.test(x.titulo))}</td></tr></table></div>`;
+}
+function docsHTML(){return Object.values(DOCS).map(d=>`<details class="panel"><summary style="cursor:pointer;font-weight:500">${esc(d.titulo)}</summary><div class="doc">${d.html}</div></details>`).join('')}
+// ---------- Inicio ----------
+const FOOT='<div class="foot">Hecho por Topete · Pana Topete · Las vistas de JDaniel se actualizan cada día con Codex</div>';
+function buscarHome(q){F.q=q.trim();go('ideas')}
+function inicioHTML(){
+  const tot=IDEAS.length,cal=calCount(),L=M.L,D=M.D,Q=cnt('quiza'),pcal=Math.round(100*cal/tot),den=Math.max(1,L+D);
+  const fmt=n=>n.toLocaleString('es-MX');
+  // enseñanza favorita
+  const por={};IDEAS.forEach(i=>{if((R[i.id]||{}).v==='bueno')por[i.tipo]=(por[i.tipo]||0)+1});
+  const best=Object.entries(por).sort((a,b)=>b[1]-a[1])[0];
+  const ens=(L+D>=3&&best)?`<div class="big" style="font-size:max(20px,calc(28*var(--u)));line-height:1.2">${esc(best[0])}</div><div class="sub">${best[1]} 👍 de ${L} buenas</div><div class="seg" role="img" aria-label="${best[1]} de ${L} buenas son de este tipo">${Array.from({length:10},(_,k)=>`<i class="${k<Math.round(10*best[1]/L)?'f':''}"></i>`).join('')}</div>`
+    :`<div class="sub" style="font-size:max(16px,calc(22*var(--u)));margin-top:8px">Califica 3 ideas para saberlo</div><div class="seg">${'<i></i>'.repeat(10)}</div>`;
+  // vistas
+  let vis='<div class="sub">Aún no hay estadísticas.</div>';
+  if(window.STATS&&STATS.videos.length){const v=STATS.videos,top=[...v].sort((a,b)=>b.vistas-a.vistas)[0],suma=v.reduce((s,x)=>s+x.vistas,0);
+    vis=`<div class="big">${fmt(top.vistas)}</div><div class="sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(top.titulo)}">Más vista: ${esc(top.titulo)}</div><div class="row"><span>Total últimos ${v.length}</span><b>${fmt(suma)}</b></div><div class="foot" style="text-align:left;margin-top:auto">actualizado ${esc(STATS.actualizado.replace('T',' '))}</div>`}
+  // top recomendadas
+  let cand=IDEAS.filter(i=>!(R[i.id]||{}).v);if(!cand.length)cand=IDEAS.slice();
+  const t3=cand.map(i=>[i,prob(i)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const top=t3.map(([i,p])=>`<button onclick="abrir('${i.id}')" aria-label="Abrir ficha de ${esc(i.titulo)}"><span class="n">#${i.id}</span><span class="t">${esc(i.titulo)}</span><span class="p">${Math.round(p*100)}%</span></button>`).join('');
+  return `<div class="hero"><h1>¿Qué idea grabamos hoy? <span aria-hidden="true">💡</span></h1><p>Califica y el sitio aprende lo que te gusta</p></div>
+  <div class="tb"><label class="chip2 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hq" aria-label="Buscar ideas" placeholder="Buscar ideas…" onkeydown="if(event.key==='Enter')buscarHome(this.value)"></label>
+  <button class="chip2" onclick="exportar()" aria-label="Exportar mis calificaciones">⬇ Exportar</button><label class="chip2" tabindex="0" onkeydown="if(event.key==='Enter')this.querySelector('input').click()" aria-label="Importar calificaciones">⬆ Importar<input type="file" accept=".json" hidden onchange="importar(this.files[0])"></label></div>
+  <div class="cards">
+   <section class="card c-ideas"><h3>Ideas</h3><div class="big">${tot}</div><div class="sub">${cal} calificadas</div><div class="trk" role="img" aria-label="${cal} de ${tot} calificadas"><i style="width:${pcal}%"></i></div></section>
+   <section class="card c-bm"><h3>Buenas vs malas</h3>
+     <div class="row"><span>👍 Buenas</span><b>${L}</b></div><div class="trk" style="margin-top:0"><i style="width:${Math.round(100*L/den)}%"></i></div>
+     <div class="row" style="margin-top:calc(12*var(--u))"><span>👎 Malas</span><b>${D}</b></div><div class="trk mal" style="margin-top:0"><i style="width:${Math.round(100*D/den)}%"></i></div>
+     <div class="sub" style="margin:auto 0 0">🤔 ${Q} en duda</div></section>
+   <section class="card c-vistas"><h3>Vistas de JDaniel</h3>${vis}</section>
+   <section class="card c-prog"><h3>Tu progreso</h3><div class="dwrap"><div class="donut" style="--p:${pcal}%"></div><div class="ctr"><div>${pcal}%<small>calificadas</small></div></div></div>
+     <div class="leg"><div><span><i class="dot" style="background:#5f9c6c"></i>Buenas</span><b>${L}</b></div><div><span><i class="dot" style="background:#d4837b"></i>Malas</span><b>${D}</b></div></div></section>
+   <section class="card c-ens"><h3>Enseñanza favorita</h3>${ens}</section>
+   <section class="card c-top"><h3>Top recomendadas</h3><div class="top3">${top}</div></section>
+   <section class="card c-how"><h3>Cómo usar</h3><div class="steps"><div class="step"><em>1</em><span>Mira las ideas</span></div><div class="step"><em>2</em><span>Marca 👍 o 👎</span></div><div class="step"><em>3</em><span>El sitio ordena lo que te gustaría</span></div><button class="cta" onclick="go('ideas')">Ver las ideas →</button></div></section>
+  </div>${FOOT}`;
+}
+const TIT={ideas:['Ideas','Las 200 ideas, con filtros y orden. Toca una para ver la ficha.'],fav:['Mis favoritas','Lo que marcaste como bueno, malo o quizá.'],apr:['Aprendizaje','Lo que el sitio aprendió de tus calificaciones.'],stats:['Vistas de JDaniel','Qué ha tenido más alcance en el canal.'],docs:['Guías','Material de apoyo para producir las ideas.']};
+function render(){
+  nav();entrenar();const m=$('#main');
+  if(sec==='inicio'){m.innerHTML=inicioHTML();return}
+  const [t,s]=TIT[sec];let body;
+  if(sec==='apr')body=aprendizaje();else if(sec==='stats')body=statsHTML();else if(sec==='docs')body=docsHTML();
+  else if(sec==='fav')body='<div class="tabs" id="favtabs" role="group" aria-label="Tipo de favoritas"></div>'+filtros();
+  else body=filtros();
+  m.innerHTML=`<div class="page"><h1>${t}</h1><p class="lead">${s}</p>${body}${FOOT}</div>`;
+  if(sec==='fav')tabsFav();
+  if(sec==='ideas'||sec==='fav')lista();
+}
+render();
+</script></body></html>
