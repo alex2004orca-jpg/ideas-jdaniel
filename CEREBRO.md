@@ -82,6 +82,18 @@ Detalle: `cerebro/06_catalogo_subtitulos_comentarios_JDaniel.md` (n=855 videos s
 - **[OBS] Comentarios (1.474):** dominan humor, ayuda a negocios y pedidos de ideas; la queja de «guion» es casi nula (5 de 1.474).
 - **Reglas operativas para generar ideas:** (1) promesa = primera persona en pasado + situación humana (cifra opcional); (2) preferir infiltración o apoyo a un tercero real sobre aguante; (3) regla/castigo visible en el primer minuto; (4) momento humano temprano (antes de 2:00); (5) cierre con resultado concreto y enseñanza breve; (6) cada idea con su propia promesa, no episodios sueltos; (7) evitar la cuenta de precios sin conflicto.
 
+## 6f. Formato v2 de las ideas (desde 2026-12-18) y cómo se presentan a Daniel
+Daniel lee las ideas en la sección **Vista para Daniel** del sitio: agrupadas por enseñanza, cada una con título, resumen simple, costo y dificultad. Por eso toda idea nueva debe entenderse sola, sin jerga.
+- **Campos nuevos obligatorios** (además de los de 6d): `palancas` = arreglo de **2 a 4** nombres EXACTOS de esta lista oficial: Promesa corta, Escala visible, De poco a mucho, Lugar conocido, Contraste extremo, Reloj o tope, Dilema, Participa la gente, Cameo, Nostalgia mexicana, Curiosidad abierta, Emoción compartible. `resumen` = 1–2 frases (30–280 caracteres), lenguaje de persona común, que digan **qué se hace y qué se aprende** (sin siglas, sin «palanca», sin puntajes).
+- **Descripción corta (`resumen`)**: es lo primero que lee Daniel en la tarjeta y en «De qué trata». Escríbela en 2 o 3 frases de lenguaje sencillo: qué se hace, con quién y qué se aprende; sin jerga. Las 265 ideas anteriores tienen la suya en `resumenes.js` (se busca por título); las nuevas la traen en su campo `resumen`.
+- Los archivos de `aportes/` con fecha anterior a 2026-12-18 no los exigen; los nuevos sí (`fusionar_aportes.py` y `validar_ideas.js` los rechazan si faltan).
+- **Manual gráfico** para explicar las reglas a Daniel: `manual/Manual_ideas_con_ensenanza.pdf` (portada, regla madre, 12 palancas, 10 enseñanzas, datos, calificación, límites, uso del sitio). Mantener su vocabulario: «palancas», «regla madre», «enseñanza».
+- **Cada cambio de formato, de regla o de sección del sitio se anota aquí y en la tabla 9**, para que Claude, Codex y Gemini generen siempre con el formato vigente.
+
+### Cómo se ve cada idea en la página (ficha) y qué debe escribir cada campo
+La ficha muestra, en este orden: **etiquetas** (número, enseñanza, autor) → **título** → **miniatura simulada** (el texto de `miniatura` en mayúsculas sobre fondo azul: debe ser corto y llamativo, ≤5 palabras) → **En una frase** (`resumen`; si falta, usa `premisa`) → **Lo que enseña** (`ensenanza`, una frase entre comillas) → **Cómo se cuenta**, pasos numerados: el reto (`premisa`), la regla, la persona que lo detona y el **momento humano** (`momento`: nombra a la persona y lo que pasa), el revés, el cierre → **Cómo abre** (`gancho`: los primeros segundos) → **Qué la hace atractiva** (`palancas`, chips) → **Para grabarla** (`costo`, `dificultad`) → **Permisos y cuidado** (`permisos`). Los puntajes y datos del modelo quedan escondidos en «Datos de trabajo».
+Por eso: `premisa` = qué se hace y con qué regla (sin repetir el resumen palabra por palabra); `momento` = una persona concreta + el instante emotivo; `gancho` = secuencia visual de los primeros 5–10 s; `permisos` = lista concreta de lo que hay que pedir.
+
 ## 7. Preferencias de Topete (se actualiza con sus calificaciones)
 <!-- PREFERENCIAS_INICIO -->
 _Aún sin calificaciones registradas. Cuando Topete califique ideas en el sitio, exporta el JSON y corre `python3 actualizar_cerebro.py mis_calificaciones.json`._
@@ -115,6 +127,7 @@ _Solo vistas públicas: no sabemos retención ni CTR. Las diferencias entre vide
 ## 9. Registro de aprendizajes (lo más nuevo arriba)
 | Fecha | Qué aprendimos | Tipo | Fuente |
 |---|---|---|---|
+| 2026-12-17 | Formato v2: toda idea nueva trae `palancas` (2–4 de la lista oficial) y `resumen` simple; nueva sección «Vista para Daniel» y manual gráfico. | [TOPETE] | Petición de Topete |
 | 2026-12-17 | Catálogo completo de JDaniel (n=855): la cifra en el título rinde menos en la época reciente; el cierre es resultado concreto con 1–2 frases personales, no sermón; regla en el primer minuto y momento humano antes de 2:00. Corrige dos supuestos anteriores. | [OBS] | Informe 06 (yt-dlp público) |
 | 2026-12-17 | Se crea el cerebro con el patrón de los 10 títulos recientes y la regla de la enseñanza final. | [OBS]/[TOPETE] | Análisis de 9 videos + indicaciones de Topete |
 

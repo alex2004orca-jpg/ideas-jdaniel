@@ -9,3 +9,6 @@ Este repositorio es un sitio estático. **Tu única tarea es agregar ideas nueva
 5. Reglas duras: nada ilegal ni peligroso, nada con menores sin permiso, no humillar a personas privadas, no estafar, y siempre indica qué permisos se piden. Español de México.
 6. Antes de abrir el pull request corre `node validar_ideas.js`; debe decir ✔. No inventes métricas de vistas ni de viralidad.
 Un humano (Topete) revisa y acepta el pull request.
+
+## Formato v2 (obligatorio desde 2026-12-18)
+Cada idea incluye además: `palancas` (arreglo de 2 a 4 nombres EXACTOS de: Promesa corta, Escala visible, De poco a mucho, Lugar conocido, Contraste extremo, Reloj o tope, Dilema, Participa la gente, Cameo, Nostalgia mexicana, Curiosidad abierta, Emoción compartible) y `resumen` (1–2 frases de 30–280 caracteres, lenguaje simple: qué se hace y qué se aprende). Lee la sección 6f de CEREBRO.md.

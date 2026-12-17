@@ -10,6 +10,8 @@ const vistos = new Set(D.map(i => norm(i.titulo))); const errores = [];
 if (!Array.isArray(A)) { console.error('window.APORTES debe ser un arreglo'); process.exit(1); }
 A.forEach((a, n) => {
   const id = `Idea ${n + 1} (${a && a.titulo || 'sin título'})`;
+  const PAL=['Promesa corta','Escala visible','De poco a mucho','Lugar conocido','Contraste extremo','Reloj o tope','Dilema','Participa la gente','Cameo','Nostalgia mexicana','Curiosidad abierta','Emoción compartible'];
+  if (a.fecha && a.fecha >= '2026-12-18') { const p = Array.isArray(a.palancas)?a.palancas:[]; if (p.length<2||p.length>4||p.some(x=>!PAL.includes(x))) errores.push(`${id}: palancas = 2 a 4 de la lista oficial`); if (!a.resumen||a.resumen.length<30||a.resumen.length>280) errores.push(`${id}: resumen de 30 a 280 caracteres`); }
   OBLIG.forEach(k => { if (!a[k] || !String(a[k]).trim()) errores.push(`${id}: falta «${k}»`); });
   if (a.autor && !AUTORES.includes(a.autor)) errores.push(`${id}: autor debe ser ${AUTORES.join('/')}`);
   if (a.tipo && !TIPOS.includes(a.tipo)) errores.push(`${id}: tipo inválido «${a.tipo}»`);

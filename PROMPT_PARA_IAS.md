@@ -78,3 +78,6 @@ Solo entrega ideas con total ≥ 20, E1 ≥ 1 y E2 = 2. Califica con honestidad:
 - "Solo fórmula F2" o "solo enseñanza de perseverancia": filtra el lote así.
 Empieza ahora con 20 ideas.
 ```
+
+## Formato v2 (obligatorio desde 2026-12-18)
+Cada idea incluye además: `palancas` (arreglo de 2 a 4 nombres EXACTOS de: Promesa corta, Escala visible, De poco a mucho, Lugar conocido, Contraste extremo, Reloj o tope, Dilema, Participa la gente, Cameo, Nostalgia mexicana, Curiosidad abierta, Emoción compartible) y `resumen` (1–2 frases de 30–280 caracteres, lenguaje simple: qué se hace y qué se aprende). Lee la sección 6f de CEREBRO.md.

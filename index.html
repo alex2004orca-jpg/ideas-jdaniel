@@ -128,6 +128,12 @@ body.home #main>.foot{padding:6px 14px 20px}
 .grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.dgrupo{background:#fff;border:1px solid #e3e7ee;border-radius:14px;margin:0 0 12px;padding:6px 14px}.dgrupo summary{cursor:pointer;padding:10px 0;font-size:17px}.drow{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:start;padding:11px 0;border-top:1px solid #eef1f5;cursor:pointer}.drow:hover{background:#fafbfd}.dn{font-weight:700;color:#6b7280}.dm{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}@media(max-width:700px){.drow{grid-template-columns:1fr}.dm{justify-content:flex-start}}@media print{nav,.tabs,.x,#modal{display:none!important}.dgrupo{break-inside:avoid}}
+.ftit{font-size:25px;line-height:1.2;margin:6px 0 14px;font-weight:600}.fgrid>*{min-width:0}.fgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:14px;align-items:stretch}@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.fthumb{background:#1f2a44;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;min-width:0}.fthumb small{color:#c8963e;font-size:10.5px;letter-spacing:1px;text-transform:uppercase}.fth{color:#fff;font-weight:800;font-size:clamp(20px,3.4vw,28px);line-height:1.05;text-transform:uppercase;text-wrap:balance}
+.fres,.fens{border-radius:14px;padding:12px 14px;margin-bottom:8px}.fres{background:#f3f6fa}.fens{background:#fbf3e1}.fres small,.fens small{display:block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#7a6b3a;font-weight:700;margin-bottom:3px}.fens{font-size:16px;font-style:italic}
+.fh{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#7a6b3a;margin:18px 0 8px}.ftl{list-style:none;counter-reset:s;margin:0;padding:0}.ftl li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:2px 10px;padding:9px 0;border-top:1px solid var(--bd)}.ftl li:before{content:counter(s);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:#1f2a44;color:#f3ead7;font-size:13px;font-weight:700;display:grid;place-items:center}.ftl b{font-size:13px}.ftl span{color:#41506f;font-size:14px}
+.fdet{margin:14px 0 4px;border-top:1px solid var(--bd);padding-top:8px}.fdet summary{cursor:pointer;color:var(--mut);font-size:13px}
 </style></head><body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <div class="stage" id="stage">
@@ -138,6 +144,7 @@ body.home #main>.foot{padding:6px 14px 20px}
 </div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Ficha de la idea" onclick="if(event.target.id==='modal')cerrar()"><div class="box" id="box"></div></div>
 <script src="datos_ideas.js"></script><script src="stats.js"></script><script src="ideas_aportadas.js"></script>
+<script src="resumenes.js"></script>
 <script>
 const KEY='ideas_jdaniel_v1';
 let R=JSON.parse(localStorage.getItem(KEY)||'{}'); // id -> {v:'bueno'|'malo'|'quiza', nota}
@@ -154,11 +161,12 @@ function feats(i){
   return f;
 }
 const PREF={Codex:'T',Gemini:'G',Claude:'C',Topete:'P',Daniel:'D'},CONT=new Proxy({Claude:200},{get:(o,k)=>o[k]||0,set:(o,k,v)=>(o[k]=v,true)});
-IDEAS.forEach(i=>{i.autor='Claude';i.n=i.serie==='V'?'C'+String(100+parseInt(i.id.slice(1),10)).padStart(3,'0'):'C'+i.id});
+const PNOM=['Promesa corta','Escala visible','De poco a mucho','Lugar conocido','Contraste extremo','Reloj o tope','Dilema','Participa la gente','Cameo','Nostalgia mexicana','Curiosidad abierta','Emoción compartible'];
+IDEAS.forEach(i=>{i.palancas=(i.palancas||[]).map(x=>{const m=/^P(\d+)/.exec(x);return m&&PNOM[m[1]-1]||x});i.autor='Claude';i.n=i.serie==='V'?'C'+String(100+parseInt(i.id.slice(1),10)).padStart(3,'0'):'C'+i.id});
 (window.APORTES||[]).forEach((a,n)=>{if(!a||!a.titulo)return;const c=[];
   [['Enseñanza final',a.ensenanza],['Premisa',a.premisa],['Quién lo detona / momento emocional',a.momento],['Gancho',a.gancho],['Permisos/riesgo',a.permisos],['Aportada por',a.autor]].forEach(([k,v])=>{if(v)c.push([k,String(v)])});
-  IDEAS.push({id:(PREF[a.autor]||'X')+String(++CONT[a.autor||'?']).padStart(3,'0'),serie:'IA',autor:a.autor||'IA',n:null,titulo:String(a.titulo),tipo:a.tipo||'Sin clasificar',palancas:a.palancas||[],p28:null,p16:null,estado:'Aporte IA (sin calificar)',dificultad:a.dificultad||'',costo:a.costo||'',costo_max:null,miniatura:a.miniatura||'',campos:c,top:false})});
-IDEAS.forEach(i=>{if(!i.n)i.n=i.id;i.f=feats(i)});
+  IDEAS.push({id:(PREF[a.autor]||'X')+String(++CONT[a.autor||'?']).padStart(3,'0'),serie:'IA',autor:a.autor||'IA',n:null,titulo:String(a.titulo),tipo:a.tipo||'Sin clasificar',palancas:Array.isArray(a.palancas)?a.palancas:String(a.palancas||'').split(/\s*[,;+]\s*/).filter(Boolean),resumen:a.resumen||'',p28:null,p16:null,estado:'Aporte IA (sin calificar)',dificultad:a.dificultad||'',costo:a.costo||'',costo_max:null,miniatura:a.miniatura||'',campos:c,top:false})});
+IDEAS.forEach(i=>{if(!i.n)i.n=i.id;if(!i.resumen)i.resumen=(window.RESUMENES||{})[i.titulo]||'';i.f=feats(i)});
 let M={L:0,D:0,cl:{},cd:{}};
 function entrenar(){
   M={L:0,D:0,cl:{},cd:{}};
@@ -184,7 +192,7 @@ fav:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-
 apr:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
 stats:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
 docs:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13"/>'};
-const SECS=[['inicio','Inicio','Inicio'],['ideas','Ideas','Ideas (todas)'],['fav','Favoritas','Mis favoritas'],['apr','Aprendizaje','Lo que aprendió el sitio'],['stats','Vistas','Vistas de JDaniel'],['docs','Guías','Guías']];
+const SECS=[['inicio','Inicio','Inicio'],['ideas','Ideas','Ideas (todas)'],['fav','Favoritas','Mis favoritas'],['apr','Aprendizaje','Lo que aprendió el sitio'],['daniel','Daniel','Vista para Daniel'],['stats','Vistas','Vistas de JDaniel'],['docs','Guías','Guías']];
 const calCount=()=>IDEAS.filter(i=>(R[i.id]||{}).v).length;
 const cnt=v=>IDEAS.filter(i=>(R[i.id]||{}).v===v).length;
 function go(s){sec=s;vista=s==='fav'?(['bueno','malo','quiza'].includes(vista)?vista:'bueno'):'todas';window.scrollTo(0,0);render()}
@@ -217,7 +225,7 @@ function card(i){
   const r=(R[i.id]||{}).v||'',p=Math.round(prob(i)*100),e=ensenanza(i);
   return `<div class="cardi ${r}" role="button" tabindex="0" onclick="abrir('${i.id}')" onkeydown="if(event.key==='Enter'&&event.target===this)abrir('${i.id}')"><div class="id">#${i.n} · <span class="chip">${esc(i.autor)}</span>${i.top?' · <span class="chip top">Top 15</span>':''}</div>
   <div class="tit">${esc(i.titulo)}</div>${i.miniatura?`<div class="mini">“${esc(i.miniatura)}”</div>`:''}
-  <div class="ens">${esc(e).slice(0,170)}${e.length>170?'…':''}</div>
+  <div class="ens">${esc(i.resumen||e).slice(0,230)}${(i.resumen||e).length>230?'…':''}</div>
   <div class="chips"><span class="chip">${esc(i.tipo)}</span>${i.palancas.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<span class="chip">${esc(i.costo||'')}</span><span class="chip ${i.estado==='Viral-ready'?'vr':''}">${esc(i.estado)} · ${i.p28??'?'}/28${i.p16!=null?' · '+i.p16+'/16':''}</span></div>
   <div class="acc" onclick="event.stopPropagation()">${btns(i.id)}<span class="pct" title="Probabilidad estimada de que te guste">${p}% te gusta</span></div></div>`;
 }
@@ -236,21 +244,27 @@ function lista(){
   const el=$('#lista');if(!el)return;
   el.innerHTML=a.length?`<div class="mut" style="margin-bottom:8px">${a.length} ideas${vista==='reco'?' (las 30 con más probabilidad de gustarte)':''}${M.L+M.D<3?' · el orden aprende cuando califiques al menos 3 ideas':''}</div><div class="grid">${a.map(card).join('')}</div>`:'<div class="vacio">Nada aquí todavía. Califica ideas con 👍 o 👎 y aparecerán aquí.</div>';
 }
+function cj(i,...ps){for(const p of ps){const v=campo(i,p);if(v)return v}return ''}
 function abrir(id,keep){
   const i=IDEAS.find(x=>x.id===id),r=R[id]||{},p=Math.round(prob(i)*100),w=porque(i);
-  const e=ensenanza(i),tr=resumenIdea(i);
-  const usados=['Enseñanza final','Premisa','Miniatura'];if(!campo(i,'Premisa'))usados.push(campo(i,'Mecánica/HUD')?'Mecánica/HUD':'Mecánica');
-  const resto=i.campos.filter(([k,v])=>!usados.some(u=>k.startsWith(u))&&v);
-  $('#box').innerHTML=`<button class="x" onclick="cerrar()" aria-label="Cerrar ficha">✕</button><div class="id">#${i.n} · Idea de ${esc(i.autor)} · ${i.serie==='IA'?'Aporte de '+esc(i.autor):'Serie '+(i.serie==='A'?'A (base)':'V (virales)')} ${i.top?'· ⭐ Top 15':''}</div>
-  <h2>${esc(i.titulo)}</h2>${i.miniatura?`<div class="mini">Miniatura: “${esc(i.miniatura)}”</div>`:''}
-  <div class="bigq"><b>💛 Qué enseña / qué transmite</b> <span class="mut">(${esc(i.tipo)})</span><div class="q">“${esc(e)}”</div></div>
-  <div class="kpis"><div class="kpi"><small>Cuánto costaría (MXN)</small><b>${esc(i.costo||'—')}</b></div><div class="kpi"><small>Dificultad</small><b>${esc(i.dificultad||'—')}</b></div>
-  <div class="kpi"><small>Puntaje enseñanza + producción</small><b>${i.p28??'—'}/28</b></div>${i.p16!=null?`<div class="kpi"><small>Viralidad (hipótesis)</small><b>${i.p16}/16</b></div>`:''}<div class="kpi"><small>Estado</small><b>${esc(i.estado)}</b></div><div class="kpi"><small>Te gustaría (modelo)</small><b>${p}%</b></div></div>
-  ${tr?`<div class="fila"><small>De qué trata</small>${esc(tr)}</div>`:''}
+  const e=ensenanza(i)||cj(i,'Enseñanza final'),res=i.resumen||cj(i,'Premisa','Mecánica/HUD','Mecánica');
+  const pasos=[['El reto',cj(i,'Premisa','Mecánica/HUD','Mecánica')],['La regla en pantalla',cj(i,'Regla en pantalla')],['La persona que lo detona',cj(i,'Detonan','Detona')],['El revés posible',cj(i,'Revés')],['El momento humano',cj(i,'Momento emocional','Momento verdad','Quién lo detona')],['Cómo cierra',cj(i,'Pago final')]].filter(x=>x[1]&&x[1]!==res);
+  const gancho=cj(i,'Gancho 5 s','Gancho'),perm=cj(i,'Locación y permisos','Permisos/riesgo'),usados=['Enseñanza final','Premisa','Mecánica','Regla en pantalla','Detonan','Detona','Revés','Momento','Quién lo detona','Pago final','Gancho','Locación','Permisos','Miniatura','Aportada','Puntaje','Ejes','Tipo','Nota','HUD','Abierta','Giro','Costo','Seguridad','A mejorar'];
+  const resto=i.campos.filter(([k,v])=>v&&!usados.some(u=>k.startsWith(u)));
+  $('#box').innerHTML=`<button class="x" onclick="cerrar()" aria-label="Cerrar ficha">✕</button>
+  <div class="id">#${i.n} · <span class="chip">${esc(i.tipo)}</span> <span class="chip">${esc(i.autor)}</span>${i.top?' <span class="chip top">Top 15</span>':''}</div>
+  <h2 class="ftit">${esc(i.titulo)}</h2>
+  <div class="fgrid"><div class="fthumb" aria-label="Así se vería la miniatura"><small>Así se vería la miniatura</small><div class="fth">${esc(i.miniatura||'—')}</div></div>
+  <div><div class="fres"><small>De qué trata</small>${esc(res||'—')}</div><div class="fens"><small>Lo que enseña · ${esc(i.tipo)}</small>“${esc(e||'—')}”</div></div></div>
+  ${pasos.length?`<h3 class="fh">Cómo se cuenta</h3><ol class="ftl">${pasos.map(([k,v])=>`<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ol>`:''}
+  ${gancho?`<div class="fila"><small>Cómo abre (primeros segundos)</small>${esc(gancho)}</div>`:''}
+  ${i.palancas.length?`<div class="fila"><small>Qué la hace atractiva</small><div class="chips">${i.palancas.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`:''}
+  <h3 class="fh">Para grabarla</h3><div class="kpis"><div class="kpi"><small>Costo aproximado (MXN)</small><b>${esc(i.costo||'—')}</b></div><div class="kpi"><small>Dificultad</small><b>${esc(i.dificultad||'—')}</b></div></div>
+  ${perm?`<div class="fila"><small>Permisos y cuidado</small>${esc(perm)}</div>`:''}
+  <details class="fdet"><summary>Datos de trabajo</summary><div class="kpis"><div class="kpi"><small>Enseñanza + producción</small><b>${i.p28??'—'}/28</b></div>${i.p16!=null?`<div class="kpi"><small>Atractivo (hipótesis)</small><b>${i.p16}/16</b></div>`:''}<div class="kpi"><small>Estado</small><b>${esc(i.estado)}</b></div><div class="kpi"><small>Te gustaría (modelo)</small><b>${p}%</b></div></div>
   ${resto.map(([k,v])=>`<div class="fila"><small>${esc(k)}</small>${esc(v)}</div>`).join('')}
-  ${i.palancas.length?`<div class="fila"><small>Palancas de viralidad</small>${esc(i.palancas.join(' + '))}</div>`:''}
-  ${w.length&&M.L+M.D>=3?`<div class="fila"><small>Por qué el modelo cree eso</small>${w.map(([n,v])=>`<span class="${v>0?'pos':'neg'}">${v>0?'＋':'－'} ${esc(nombre(n))}</span>`).join(' · ')}</div>`:''}
-  <div class="fila"><small>Tu calificación y notas</small><div class="acc">${btns(i.id)}</div><textarea aria-label="Notas" placeholder="Notas tuyas (para Daniel, cambios, permisos…)" oninput="R['${i.id}']=R['${i.id}']||{};R['${i.id}'].nota=this.value;guardar()">${esc(r.nota||'')}</textarea></div>`;
+  ${w.length&&M.L+M.D>=3?`<div class="fila"><small>Por qué el modelo cree eso</small>${w.map(([n,v])=>`<span class="${v>0?'pos':'neg'}">${v>0?'＋':'－'} ${esc(nombre(n))}</span>`).join(' · ')}</div>`:''}</details>
+  <div class="fila"><small>Tu calificación y notas</small><div class="acc">${btns(i.id)}</div><textarea aria-label="Notas" placeholder="Notas (para Daniel, cambios, permisos…)" oninput="R['${i.id}']=R['${i.id}']||{};R['${i.id}'].nota=this.value;guardar()">${esc(r.nota||'')}</textarea></div>`;
   $('#modal').style.display='block';if(!keep){$('#modal').scrollTop=0;const x=$('#box .x');x&&x.focus()}
 }
 function cerrar(){$('#modal').style.display='none';if(sec==='inicio'||sec==='apr')render();else{tabsFav();lista()}}
@@ -320,12 +334,21 @@ function inicioHTML(){
    <section class="card c-how"><h3>Cómo usar</h3><div class="steps"><div class="step"><em>1</em><span>Mira las ideas</span></div><div class="step"><em>2</em><span>Marca 👍 o 👎</span></div><div class="step"><em>3</em><span>El sitio ordena lo que te gustaría</span></div><button class="cta" onclick="go('ideas')">Ver las ideas →</button></div></section>
   </div>${FOOT}`;
 }
-const TIT={ideas:['Ideas','Todas las ideas, con filtros y orden. Toca una para ver la ficha.'],fav:['Mis favoritas','Lo que marcaste como bueno, malo o quizá.'],apr:['Aprendizaje','Lo que el sitio aprendió de tus calificaciones.'],stats:['Vistas de JDaniel','Qué ha tenido más alcance en el canal.'],docs:['Guías','Material de apoyo para producir las ideas.']};
+const TIT={ideas:['Ideas','Todas las ideas, con filtros y orden. Toca una para ver la ficha.'],fav:['Mis favoritas','Lo que marcaste como bueno, malo o quizá.'],apr:['Aprendizaje','Lo que el sitio aprendió de tus calificaciones.'],daniel:['Vista para Daniel','Las ideas ordenadas por lo que enseñan, listas para elegir.'],stats:['Vistas de JDaniel','Qué ha tenido más alcance en el canal.'],docs:['Guías','Material de apoyo para producir las ideas.']};
+
+let dFiltro='todas';
+function danielHTML(){
+  const ok=i=>dFiltro==='faciles'?i.dificultad==='Baja':dFiltro==='baratas'?(i.costo_max!=null?i.costo_max<=5000:/\$?\s*[0-5],?\d{0,3}\b/.test(i.costo||'')&&!/[6-9],\d{3}|\d{2},\d{3}/.test(i.costo||'')):dFiltro==='top'?(i.top||prob(i)>=0.6):true;
+  const tipos=uniq(IDEAS.map(i=>i.tipo)).sort(),pill=(k,t)=>`<button class="chip2 pill ${dFiltro===k?'on':''}" onclick="dFiltro='${k}';render()">${t}</button>`;
+  const grupos=tipos.map(t=>{const L=IDEAS.filter(i=>i.tipo===t&&ok(i)).sort((a,b)=>(b.top-a.top)||((b.p28||0)-(a.p28||0)));if(!L.length)return'';
+    return `<details class="dgrupo" open><summary><b>${esc(t)}</b> <span class="mut">${L.length} ideas</span></summary><div class="dlista">${L.map(i=>`<div class="drow" role="button" tabindex="0" onclick="abrir('${i.id}')" onkeydown="if(event.key==='Enter')abrir('${i.id}')"><div class="dn">#${i.n}</div><div class="dt"><b>${esc(i.titulo)}</b><div class="mut">${esc((i.resumen||ensenanza(i)).slice(0,220))}</div></div><div class="dm"><span class="chip">${esc(i.costo||'—')}</span><span class="chip">${esc(i.dificultad||'—')}</span></div></div>`).join('')}</div></details>`}).join('');
+  return `<div class="mut" style="margin-bottom:10px">Las ideas ordenadas por lo que enseñan. Toca una para ver la ficha completa.</div><div class="tabs" role="group" aria-label="Filtro">${pill('todas','Todas')}${pill('top','⭐ Mejores')}${pill('faciles','Fáciles de grabar')}${pill('baratas','Económicas')}<button class="chip2 pill" onclick="window.print()">🖨️ Imprimir</button></div>${grupos||'<div class="vacio">Nada con ese filtro.</div>'}`;
+}
 function render(){
   nav();entrenar();const m=$('#main');
   if(sec==='inicio'){m.innerHTML=inicioHTML();return}
   const [t,s]=TIT[sec];let body;
-  if(sec==='apr')body=aprendizaje();else if(sec==='stats')body=statsHTML();else if(sec==='docs')body=docsHTML();
+  if(sec==='apr')body=aprendizaje();else if(sec==='stats')body=statsHTML();else if(sec==='daniel')body=danielHTML();else if(sec==='docs')body=docsHTML();
   else if(sec==='fav')body='<div class="tabs" id="favtabs" role="group" aria-label="Tipo de favoritas"></div>'+filtros();
   else body=filtros();
   m.innerHTML=`<div class="page"><h1>${t}</h1><p class="lead">${s}</p>${body}${FOOT}</div>`;
