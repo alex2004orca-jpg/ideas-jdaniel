@@ -30,6 +30,26 @@ Apoyar lo local · Familia · Generosidad · Gratitud · Honestidad · Humildad 
 ## 6. Lo que NO es una idea JDaniel [INF]
 Regalar dinero sin esfuerzo; lujo o peligro por espectáculo; clickbait donde el título promete algo que el video no entrega; retos de aguante sin persona humana; engaños que humillan a alguien.
 
+## 6b. Estilo de edición de JDaniel (resumen de 9 videos largos) 
+Detalle completo en la carpeta `cerebro/` (índice abajo). Para editar «estilo JDaniel» usa `cerebro/01_skill_edicion_estilo_JDaniel.md` y la plantilla `cerebro/02_…`. Cifras medidas con detección de cortes en FFmpeg; **nadie escuchó el audio** (lo sonoro es indirecto) [PEND].
+- **Ritmo [OBS]:** gancho de 20–66 cortes/min (típico 26–32); desarrollo 10–15 cortes/min; toma mediana de unos 2,6–3,1 s. Hay tomas largas únicas en los momentos reales (humanos).
+- **Gancho [OBS]:** primeros 30 s con cortes sobre la primera palabra de cada frase; se «planta» una prueba pixelada o rápida que se paga después con el mismo plano (promesa → pago).
+- **Gráficos [OBS]:** contador/HUD persistente que también baja (dinero, clientes, horas); palabras 3D gigantes en blanco con la palabra clave en rojo; subtítulos blancos (amarillo para otras voces).
+- **Estructura [OBS/INF]:** cortes de capítulo con negro + silencio + golpe de sonido; blanco y negro para los reveses; falso final antes del final real; casi no hay rotoscopía (solo un caso).
+- **Sonido [OBS indirecto]:** volumen de −12 a −15 LUFS, picos sobre 0 dBFS en 7 de 9, uno muy comprimido; música y SFX solo inferidos por la «cama» entre palabras [INF].
+- **Retención [HIP]:** no hay datos de YouTube Studio; todo lo que se diga de retención es hipótesis.
+- **No reutilizar:** su metraje, música, gráficos ni guiones; solo el método.
+
+### Índice de archivos de la carpeta `cerebro/`
+| Archivo | Qué contiene |
+|---|---|
+| `01_skill_edicion_estilo_JDaniel.md` | Skill: reglas, tabla de ritmo, recetas por efecto (FFmpeg, Premiere, After Effects, Final Cut, CapCut), checklist |
+| `02_plantilla_edicion_estilo_JDaniel.md` | Plantilla: gancho de 30 s segundo a segundo, bloques y campos de decisión |
+| `03_fichas_9_videos.md` | Una ficha por video: tabla de tomas, gráficos, sonido, narrativa y momentos de retención |
+| `04_registro_tomas_graficos_roto_sonido.md` | Registro detallado de cada toma, gráfico, rotoscopía y sonido de los 9 videos |
+| `05_inventario_metricas_y_aprendizajes.md` | Inventario, métricas comparadas y lo aprendido/no verificado |
+No se publican transcripciones completas ni material de los videos.
+
 ## 7. Preferencias de Topete (se actualiza con sus calificaciones)
 <!-- PREFERENCIAS_INICIO -->
 _Aún sin calificaciones registradas. Cuando Topete califique ideas en el sitio, exporta el JSON y corre `python3 actualizar_cerebro.py mis_calificaciones.json`._
