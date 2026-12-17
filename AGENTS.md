@@ -1,0 +1,10 @@
+# Instrucciones para Codex (y otros agentes) — Ideas estilo JDaniel
+Este repositorio es un sitio estático. **Tu única tarea es agregar ideas nuevas** al arreglo `window.APORTES` de `ideas_aportadas.js`, con `"autor":"Codex"`. No edites ningún otro archivo.
+
+1. Lee `PROMPT_PARA_IAS.md`: ahí está el estilo (cada idea deja una **enseñanza emotiva al final**; el reto es solo el vehículo), la fórmula de título, la rúbrica y las exclusiones.
+2. Revisa los títulos existentes en `datos_ideas.js` para **no repetir** ni parafrasear.
+3. Agrega entre 10 y 20 ideas por pull request, con **todos** estos campos de texto: `autor, titulo, tipo, miniatura (≤5 palabras), ensenanza (1 frase completa), premisa (mecánica y regla), momento (quién detona el momento humano y cuál es), gancho (primeros 5 s), permisos (riesgo y permisos), costo (MXN), dificultad (Baja|Media|Alta)`.
+4. `tipo` debe ser exactamente uno de: Apoyar lo local, Familia, Generosidad, Gratitud, Honestidad, Humildad, No juzgar / prejuicio, Perdón, Perseverancia, Ser uno mismo. Reparte los tipos.
+5. Reglas duras: nada ilegal ni peligroso, nada con menores sin permiso, no humillar a personas privadas, no estafar, y siempre indica qué permisos se piden. Español de México.
+6. Antes de abrir el pull request corre `node validar_ideas.js`; debe decir ✔. No inventes métricas de vistas ni de viralidad.
+Un humano (Topete) revisa y acepta el pull request.
