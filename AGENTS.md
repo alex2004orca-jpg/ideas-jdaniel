@@ -1,7 +1,7 @@
 # Instrucciones para Codex (y otros agentes) — Ideas estilo JDaniel
 Este repositorio es un sitio estático. **Tu única tarea es agregar ideas nuevas** al arreglo `window.APORTES` de `ideas_aportadas.js`, con `"autor":"Codex"`. No edites ningún otro archivo.
 
-0. **Lee primero `CEREBRO.md`**: es la memoria viva de lo que sabemos del estilo de JDaniel y de lo que le gusta a Topete. Úsala y respétala; si descubres algo nuevo y útil, propónlo como fila nueva (con etiqueta y fuente) en la tabla 9 de `CEREBRO.md` en tu pull request.
+0. **Lee primero `CEREBRO.md` y, de la carpeta `cerebro/`, `08_patron_ideas_y_rubrica.md`, `09_palancas_virales_y_rubrica_v2.md` y `07_tendencias_mexico_*.md` y `06_catalogo_subtitulos_comentarios_JDaniel.md` (las secciones 6b–6e de CEREBRO.md y las marcas [REVISADO] prevalecen)**: es la memoria viva de lo que sabemos del estilo de JDaniel y de lo que le gusta a Topete. Úsala y respétala; si descubres algo nuevo y útil, propónlo como fila nueva (con etiqueta y fuente) en la tabla 9 de `CEREBRO.md` en tu pull request.
 1. Lee `PROMPT_PARA_IAS.md`: ahí está el estilo (cada idea deja una **enseñanza emotiva al final**; el reto es solo el vehículo), la fórmula de título, la rúbrica y las exclusiones.
 2. Revisa los títulos existentes en `datos_ideas.js` para **no repetir** ni parafrasear.
 3. Agrega entre 10 y 20 ideas por pull request, con **todos** estos campos de texto: `autor, titulo, tipo, miniatura (≤5 palabras), ensenanza (1 frase completa), premisa (mecánica y regla), momento (quién detona el momento humano y cuál es), gancho (primeros 5 s), permisos (riesgo y permisos), costo (MXN), dificultad (Baja|Media|Alta)`.

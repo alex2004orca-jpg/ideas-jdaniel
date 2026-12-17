@@ -153,7 +153,7 @@ function feats(i){
   new Set(i.titulo.toLowerCase().replace(/[^a-záéíóúñü0-9 ]/g,' ').split(' ').filter(w=>w.length>4&&!STOP.has(w))).forEach(w=>f.push(['w:'+w,.35]));
   return f;
 }
-const PREF={Codex:'T',Gemini:'G',Claude:'C',Topete:'P',Daniel:'D'},CONT=new Proxy({},{get:(o,k)=>o[k]||0,set:(o,k,v)=>(o[k]=v,true)});
+const PREF={Codex:'T',Gemini:'G',Claude:'C',Topete:'P',Daniel:'D'},CONT=new Proxy({Claude:200},{get:(o,k)=>o[k]||0,set:(o,k,v)=>(o[k]=v,true)});
 IDEAS.forEach(i=>{i.autor='Claude';i.n=i.serie==='V'?'C'+String(100+parseInt(i.id.slice(1),10)).padStart(3,'0'):'C'+i.id});
 (window.APORTES||[]).forEach((a,n)=>{if(!a||!a.titulo)return;const c=[];
   [['Enseñanza final',a.ensenanza],['Premisa',a.premisa],['Quién lo detona / momento emocional',a.momento],['Gancho',a.gancho],['Permisos/riesgo',a.permisos],['Aportada por',a.autor]].forEach(([k,v])=>{if(v)c.push([k,String(v)])});

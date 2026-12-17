@@ -3,7 +3,7 @@ const fs = require('fs'), vm = require('vm');
 const cargar = f => { const w = {}; vm.runInNewContext(fs.readFileSync(f, 'utf8'), { window: w }); return w; };
 const A = cargar('ideas_aportadas.js').APORTES, D = cargar('datos_ideas.js').IDEAS || [];
 const TIPOS = ['Apoyar lo local','Familia','Generosidad','Gratitud','Honestidad','Humildad','No juzgar / prejuicio','Perdón','Perseverancia','Ser uno mismo'];
-const AUTORES = ['Codex', 'Gemini', 'Topete', 'Daniel'];
+const AUTORES = ['Claude', 'Codex', 'Gemini', 'Topete', 'Daniel'];
 const OBLIG = ['autor','titulo','tipo','miniatura','ensenanza','premisa','momento','gancho','permisos','costo','dificultad'];
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,'').trim();
 const vistos = new Set(D.map(i => norm(i.titulo))); const errores = [];

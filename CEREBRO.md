@@ -13,11 +13,11 @@
 - De 9 videos analizados, **5 dejan una lección clara y emotiva** (el de 100 clientes a negocios, la noche en la ciudad peligrosa, nopales→iPhone, el de la batalla de aura y la paletería). En 3 la lección es débil o en broma y en 1 no se dice.
 - Lo que comparten los 5 claros: hay **una persona real** (dueña, seguidores, amigo en crisis) o el protagonista toca fondo. [INF]
 - La lección suele ser **lo contrario o el complemento del título**: el peligro termina en confianza; la infiltración, en ser uno mismo. [INF]
-- Curva emocional: promesa → regla visible → avance → **caída/revés** → momento humano → **lección dicha a cámara** → pago final. [INF]
+- Curva emocional: promesa → regla visible → avance → **caída/revés** → momento humano → **lección dicha a cámara** → pago final. [INF] **[REVISADO 2026-12-17: ver 6e. En 14 videos con subtítulos, 0 de los 8 de mayor ratio cierran con moraleja a cámara; cierran con resultado concreto y, si hay enseñanza, 1–2 frases personales.]**
 
 ## 3. Fórmula del título [OBS]
 - Primera persona en pasado: «Llevé…», «Compré…», «Pasé…», «Vendí…», «Me infiltré…», «Comí…».
-- Casi siempre una **cifra o restricción**: 100 clientes, $1 peso, 30 horas, una noche, «solo comida rápida».
+- Casi siempre una **cifra o restricción**: 100 clientes, $1 peso, 30 horas, una noche, «solo comida rápida». **[REVISADO 2026-12-17: ver 6e. Con el catálogo completo (n=855), en la época reciente los títulos con cifra rinden menos (0,82 vs 1,13). Preferir una situación humana; la cifra es opcional.]**
 - Lugar o mundo cerrado reconocible (negocios locales, ciudad, tinaco, McDonald's). Promesa clara en <8 palabras.
 - **No** se menciona la lección en el título: promete reto, entrega sentimiento.
 
@@ -48,7 +48,39 @@ Detalle completo en la carpeta `cerebro/` (índice abajo). Para editar «estilo 
 | `03_fichas_9_videos.md` | Una ficha por video: tabla de tomas, gráficos, sonido, narrativa y momentos de retención |
 | `04_registro_tomas_graficos_roto_sonido.md` | Registro detallado de cada toma, gráfico, rotoscopía y sonido de los 9 videos |
 | `05_inventario_metricas_y_aprendizajes.md` | Inventario, métricas comparadas y lo aprendido/no verificado |
+| `06_catalogo_subtitulos_comentarios_JDaniel.md` | Catálogo de 855 videos con conteos exactos, 14 subtítulos y 1.474 comentarios analizados, reglas y plantillas de apertura/cierre |
+| `07_tendencias_mexico_2026-12-17.md` | Informe de tendencias: tabla de ~51 videos, patrones, MrBeast vs México, 12 oportunidades por fecha |
+| `08_patron_ideas_y_rubrica.md` | Patrón completo de las ideas de JDaniel: enseñanza por video, fórmula de título, ejes, rúbrica /28, exclusiones, anti-ejemplos |
+| `09_palancas_virales_y_rubrica_v2.md` | 12 palancas de viralidad, rúbrica de viralidad /16 y método para «viralizar» una idea |
 No se publican transcripciones completas ni material de los videos.
+
+## 6c. Tendencias de México (resumen, 2026-12-17) 
+Informe completo: `cerebro/07_tendencias_mexico_2026-12-17.md`. Datos públicos de YouTube (yt-dlp) y páginas públicas de ViewStats; **no** hay retención ni CTR; ViewStats sin cuenta no filtra por país y sus herramientas de outliers/miniaturas requieren cuenta [PEND].
+- **[OBS]** Los videos que más superan la mediana de su propio canal combinan **primera persona + lugar o negocio mexicano reconocible + límite con cifra** (p. ej. «Fui a todos los Oxxos del mundo» 12,1x; el de 100 clientes a negocios de JDaniel 7,1x). Causa no probada (n≈44, 3–4 canales).
+- **[OBS]** Título en primera persona y pasado: ratio mediano 1,46x vs 0,82x; temática de negocio: 1,84x vs 1,01x; con cifra: 1,48x vs 1,00x. Duración >30 min rinde más en la muestra, pero depende de pocos canales.
+- **[OBS]** El ángulo de fecha funciona en canales vecinos (Lupita Anaya, después de Navidad/Black Friday: 1,9x–2,2x, n=2).
+- **[INF]** MrBeast sube largos de 19 a 57 min; lo adaptable a México con poco presupuesto es la escala visible y el reloj, no el gasto.
+- **Fechas próximas [HIP]:** posadas, Navidad, Santos Inocentes (28 dic), Año Nuevo, Reyes y rosca (6 ene), cuesta de enero. Máximo ~10 de cada 50 ideas deben usar fechas.
+- **Advertencia [OBS]:** «Pasé la noche en…» rindió menos en el canal de JDaniel (0,54x en el de McDonald's): úsalo con cuidado.
+
+## 6d. Cómo funciona el sistema (para cualquier IA)
+- **Sitio público:** https://alex2004orca-jpg.github.io/ideas-jdaniel/ (repositorio `alex2004orca-jpg/ideas-jdaniel`). Topete califica 👍/👎/🤔 y el sitio aprende; las calificaciones viven en su navegador.
+- **Ideas:** las 200 base están en `datos_ideas.js` (ids **C001–C200**, hechas por Claude). Las nuevas viven en `ideas_aportadas.js` y se generan desde `aportes/<autor>_<fecha>.json` con `fusionar_aportes.py` (valida formato, quita repetidas, máximo 50 por archivo y día).
+- **Ids por autor:** **C** = Claude (las nuevas empiezan en C201), **T** = Codex, **G** = Gemini, P = Topete, D = Daniel. El sitio asigna el número según el campo `autor`.
+- **Formato de cada idea (claves exactas):** autor, titulo, tipo, miniatura (≤5 palabras), ensenanza (1 frase), premisa, momento, gancho, permisos, costo (MXN), dificultad (Baja|Media|Alta). `tipo` ∈ los 10 de la sección 5.
+- **Rutina diaria (Mac de Topete):** 6:04 Claude genera 50; 6:32 Codex genera 50; 8:10 se actualizan las vistas de JDaniel. Gemini aún no está automatizado (por pull request o pegado a mano). Subir los cambios a GitHub se hace a mano o con ayuda de Claude.
+- **Antes de proponer ideas:** leer este archivo, no repetir títulos de `datos_ideas.js` ni de `aportes/`, y correr `node validar_ideas.js` si tocas `ideas_aportadas.js`.
+- **Para proponer un aprendizaje:** agrega una fila a la tabla 9 con fecha, etiqueta y fuente.
+
+## 6e. Catálogo completo, subtítulos y comentarios de JDaniel (2026-12-17)
+Detalle: `cerebro/06_catalogo_subtitulos_comentarios_JDaniel.md` (n=855 videos sin Shorts; subtítulos automáticos de 14; 1.474 comentarios de 10). Solo datos públicos; vistas redondeadas; sin retención ni CTR; fechas exactas solo de ~40 videos.
+- **[OBS] El ratio vs mediana mezcla época con rendimiento** (los outliers brutos son cortos y de 2019–2022). Corregido por época, la duración deja de importar. Los 3 fuertes recientes: «Llevé 100 clientes…», «Intenté volver con mi ex», «Crucé Latinoamérica con $1».
+- **[OBS] Mejor:** infiltración/engaño con consecuencia (n=108, ratio local 1,53) y apoyo a terceros (n=26, 1,62); negocios en época reciente 1,60.
+- **[OBS] Peor:** retos de aguante puros (n=217, 0,85), vida personal en serie (n=57, 0,67), episodios de continuación («Día N», «Parte 2») y «cuentas de precios» sin personas ni obstáculo. Títulos en pregunta o en MAYÚSCULAS totales rinden peor (n pequeño).
+- **[OBS] En los 8 videos de mayor ratio:** hay una **regla o castigo en el primer minuto**, y el **primer momento humano aparece antes de 2:00**. 9 de 14 adelantan el resultado o la tensión antes del minuto 1.
+- **[OBS/INF] Cierre:** ninguno de los 8 mayores dice una moraleja a cámara; cierran con resultado concreto (+CTA o segunda parte). **Conciliación con la regla madre de Topete:** la enseñanza sigue siendo el fin, pero **se muestra con hechos y se dice en 1–2 frases personales, sin sermón**.
+- **[OBS] Comentarios (1.474):** dominan humor, ayuda a negocios y pedidos de ideas; la queja de «guion» es casi nula (5 de 1.474).
+- **Reglas operativas para generar ideas:** (1) promesa = primera persona en pasado + situación humana (cifra opcional); (2) preferir infiltración o apoyo a un tercero real sobre aguante; (3) regla/castigo visible en el primer minuto; (4) momento humano temprano (antes de 2:00); (5) cierre con resultado concreto y enseñanza breve; (6) cada idea con su propia promesa, no episodios sueltos; (7) evitar la cuenta de precios sin conflicto.
 
 ## 7. Preferencias de Topete (se actualiza con sus calificaciones)
 <!-- PREFERENCIAS_INICIO -->
@@ -83,6 +115,7 @@ _Solo vistas públicas: no sabemos retención ni CTR. Las diferencias entre vide
 ## 9. Registro de aprendizajes (lo más nuevo arriba)
 | Fecha | Qué aprendimos | Tipo | Fuente |
 |---|---|---|---|
+| 2026-12-17 | Catálogo completo de JDaniel (n=855): la cifra en el título rinde menos en la época reciente; el cierre es resultado concreto con 1–2 frases personales, no sermón; regla en el primer minuto y momento humano antes de 2:00. Corrige dos supuestos anteriores. | [OBS] | Informe 06 (yt-dlp público) |
 | 2026-12-17 | Se crea el cerebro con el patrón de los 10 títulos recientes y la regla de la enseñanza final. | [OBS]/[TOPETE] | Análisis de 9 videos + indicaciones de Topete |
 
 ## 10. Cómo se actualiza
