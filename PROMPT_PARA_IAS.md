@@ -1,4 +1,6 @@
-# Prompt maestro para Codex y Gemini
+# Prompt maestro para Codex, Gemini y Claude
+
+> Antes de generar ideas, lee `CEREBRO.md` (memoria viva con lo más reciente que sabemos de JDaniel y de lo que le gusta a Topete). Si no tienes acceso al repositorio, pide a Topete que te pegue su contenido.
 
 Pega esto en la IA, pídele lotes de 20 ideas y que responda **solo** con un arreglo JSON con este formato por idea (campo `autor`: "Codex" o "Gemini"):
 
